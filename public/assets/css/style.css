@@ -6,13 +6,15 @@
     --light: #ffffff;
 }
 
+/* ===== Global ===== */
 body {
     font-family: 'Poppins', sans-serif;
     background-color: var(--cream);
     color: #222;
+    overflow-x: hidden;
 }
 
-/* Navbar */
+/* ===== Navbar ===== */
 .navbar {
     background-color: var(--light);
     transition: all 0.3s ease;
@@ -27,7 +29,7 @@ body {
     color: var(--orange);
 }
 
-/* Hero Section */
+/* ===== Hero Section ===== */
 .hero {
     padding-top: 130px;
     background: linear-gradient(135deg, #fffdf8 0%, var(--cream) 100%);
@@ -50,8 +52,7 @@ body {
     100% { transform: translateY(0px); }
 }
 
-
-/* Buttons */
+/* ===== Buttons ===== */
 .btn-orange {
     background-color: var(--orange);
     border: none;
@@ -73,7 +74,7 @@ body {
     color: #fff;
 }
 
-/* Kursus Card */
+/* ===== Kursus Card ===== */
 .course-card {
     border-radius: 16px;
     overflow: hidden;
@@ -83,14 +84,27 @@ body {
     transform: translateY(-8px);
     box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
 }
+.course-card img {
+    transition: transform 0.4s ease;
+}
+.course-card:hover img {
+    transform: scale(1.08);
+}
+.course-card .btn-orange {
+    transition: transform 0.3s ease, background-color 0.3s ease;
+}
+.course-card:hover .btn-orange {
+    transform: translateY(-3px);
+    background-color: var(--yellow);
+}
 
-/* Testimoni */
+/* ===== Testimoni ===== */
 .testimonial {
     border-left: 5px solid var(--orange);
     background-color: #fff;
 }
 
-/* Footer */
+/* ===== Footer ===== */
 .footer-modern {
     background-color: var(--orange);
     color: #fff;
@@ -98,20 +112,17 @@ body {
     padding-top: 60px;
     padding-bottom: 40px;
 }
-
 .footer-modern h4,
 .footer-modern h5 {
     color: #fff;
     font-weight: 700;
     margin-bottom: 20px;
 }
-
 .footer-modern p {
     color: rgba(255, 255, 255, 0.9);
     font-size: 0.95rem;
     line-height: 1.7;
 }
-
 .footer-modern .footer-link {
     color: rgba(255, 255, 255, 0.85);
     text-decoration: none;
@@ -119,71 +130,57 @@ body {
     display: inline-block;
     margin-bottom: 8px;
 }
-
 .footer-modern .footer-link:hover {
     color: var(--yellow);
     text-decoration: underline;
 }
-
 .footer-modern .bi {
     font-size: 1.4rem;
     color: #fff;
     transition: transform 0.3s ease, color 0.3s ease;
 }
-
 .footer-modern .bi:hover {
     color: var(--yellow);
     transform: translateY(-3px);
 }
-
 .footer-modern hr.border-orange {
     border-color: rgba(255, 255, 255, 0.4);
     margin-top: 30px;
     margin-bottom: 25px;
 }
-
 .footer-modern .copyright {
     color: rgba(255, 255, 255, 0.85);
     font-size: 0.9rem;
 }
 
-/* Responsive Footer */
+/* ===== Responsive Footer ===== */
 @media (max-width: 768px) {
     .footer-modern .col-md-3 {
         text-align: center;
     }
-
     .footer-modern .d-flex {
         justify-content: center;
     }
-
     .footer-modern h4,
     .footer-modern h5 {
         margin-top: 20px;
     }
 }
 
-/* Warna utama dan pendukung */
-.text-orange {
-    color: #FA812F;
-}
+/* ===== Warna Pendukung ===== */
+.text-orange { color: #FA812F !important; }
+.bg-light-orange { background-color: #FEF3E2 !important; }
 
-.bg-light-orange {
-    background-color: #FEF3E2;
-}
-
-/* Section "Kenapa Harus EDURA" */
+/* ===== Reason Section ===== */
 .reason-card {
     background-color: #fff;
     border-radius: 15px;
     transition: all 0.3s ease;
 }
-
 .reason-card:hover {
     transform: translateY(-8px);
     box-shadow: 0 8px 20px rgba(250, 129, 47, 0.3);
 }
-
 .icon-circle {
     width: 80px;
     height: 80px;
@@ -195,41 +192,15 @@ body {
     color: white;
 }
 
-/* ===== AUTH PAGE (Login & Register) ===== */
-.bg-light-orange {
-    background-color: #FEF3E2 !important;
-}
-
-.btn-orange {
-    background-color: #FA812F;
-    color: #fff;
-    border: none;
-    transition: 0.3s ease;
-}
-
-.btn-orange:hover {
-    background-color: #DD6E1E;
-    color: #fff;
-}
-
-.text-orange {
-    color: #FA812F !important;
-}
-
-.card {
-    border-radius: 20px;
-}
-
+/* ===== Auth Page (Login & Register) ===== */
 input.form-control:focus {
     border-color: #FAB12F;
     box-shadow: 0 0 5px rgba(250, 177, 47, 0.4);
 }
-
 .navbar-brand img {
     height: 40px;
     width: 40px;
 }
-
 @media (max-width: 576px) {
     .navbar-brand img {
         height: 32px;

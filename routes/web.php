@@ -10,6 +10,10 @@ Route::get('/login', function () {
     return view('login');
 });
 
+Route::get('/lupa-password', function () {
+    return view('lupa-password');
+});
+
 Route::get('/register', function () {
     return view('register');
 });

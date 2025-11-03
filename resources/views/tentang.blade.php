@@ -31,7 +31,7 @@
                     <li class="nav-item"><a class="nav-link mx-2" href="/">Beranda</a></li>
                     <li class="nav-item"><a class="nav-link mx-2" href="/katalog">Kursus</a></li>
                     <li class="nav-item"><a class="nav-link active mx-2 text-orange fw-semibold" href="/tentang">Tentang</a></li>
-                    <li class="nav-item"><a class="nav-link mx-2" href="#kontak">Kontak</a></li>
+                    <li class="nav-item"><a class="nav-link mx-2" href="/kontak">Kontak</a></li>
                 </ul>
                 <div class="d-flex ms-lg-3 mt-3 mt-lg-0">
                     <a href="/login" class="btn btn-outline-orange me-2 px-4">Login</a>

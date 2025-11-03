@@ -16,7 +16,7 @@
     {{-- Navbar --}}
     <nav class="navbar navbar-expand-lg bg-white shadow-sm py-3">
         <div class="container">
-            <a class="navbar-brand d-flex align-items-center fw-bold text-orange fs-4" href="#">
+            <a class="navbar-brand d-flex align-items-center fw-bold text-orange fs-4" href="/">
                 <img src="{{ asset('assets/img/icon.png') }}" alt="Logo EDURA" class="me-2" style="height: 40px; width: 40px; object-fit: contain;">
                 EDURA
             </a>
@@ -54,7 +54,7 @@
                                             Ingat saya
                                         </label>
                                     </div>
-                                    <a href="#" class="text-orange text-decoration-none small">Lupa Password?</a>
+                                    <a href="/lupa-password" class="text-orange text-decoration-none small">Lupa Password?</a>
                                 </div>
 
                                 <button type="submit" class="btn btn-orange w-100 py-2 rounded-3 fw-semibold">Masuk</button>
