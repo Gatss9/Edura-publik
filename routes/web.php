@@ -13,3 +13,7 @@ Route::get('/login', function () {
 Route::get('/register', function () {
     return view('register');
 });
+
+use App\Http\Controllers\KatalogController;
+
+Route::get('/katalog', [KatalogController::class, 'index'])->name('katalog');

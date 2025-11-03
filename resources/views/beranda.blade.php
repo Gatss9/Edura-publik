@@ -17,7 +17,7 @@
     {{-- Navbar --}}
     <nav class="navbar navbar-expand-lg fixed-top bg-white shadow-sm py-3">
         <div class="container">
-            <a class="navbar-brand d-flex align-items-center fw-bold text-orange fs-4" href="#">
+            <a class="navbar-brand d-flex align-items-center fw-bold text-orange fs-4" href="/">
                 <img src="{{ asset('assets/img/icon.png') }}" alt="Logo EDURA" class="me-2" style="height: 40px; width: 40px; object-fit: contain;">
                 EDURA
             </a>
@@ -28,10 +28,10 @@
 
             <div class="collapse navbar-collapse" id="navbarNav">
                 <ul class="navbar-nav ms-auto align-items-lg-center">
-                    <li class="nav-item"><a class="nav-link active mx-2" href="#">Beranda</a></li>
-                    <li class="nav-item"><a class="nav-link mx-2" href="#">Kursus</a></li>
-                    <li class="nav-item"><a class="nav-link mx-2" href="#">Tentang</a></li>
-                    <li class="nav-item"><a class="nav-link mx-2" href="#">Kontak</a></li>
+                    <li class="nav-item"><a class="nav-link active mx-2" href="/">Beranda</a></li>
+                    <li class="nav-item"><a class="nav-link mx-2" href="/katalog">Kursus</a></li>
+                    <li class="nav-item"><a class="nav-link mx-2" href="#tentang">Tentang</a></li>
+                    <li class="nav-item"><a class="nav-link mx-2" href="#kontak">Kontak</a></li>
                 </ul>
                 <div class="d-flex ms-lg-3 mt-3 mt-lg-0">
                     <a href="/login" class="btn btn-outline-orange me-2 px-4">Login</a>
@@ -49,7 +49,7 @@
                     <h1 class="fw-bold mb-3">Belajar Lebih Mudah, Kapanpun dan Dimanapun Bersama <span class="text-orange">EDURA</span></h1>
                     <p class="lead mb-4">Platform pembelajaran online gratis untuk semua kalangan. Temukan kursus favoritmu dan mulai belajar hari ini.</p>
                     <a href="/register" class="btn btn-orange btn-lg px-4 me-2">Daftar Sekarang</a>
-                    <a href="#" class="btn btn-outline-orange btn-lg px-4">Pelajari Lebih Lanjut</a>
+                    <a href="/katalog" class="btn btn-outline-orange btn-lg px-4">Lihat Kursus</a>
                 </div>
                 <div class="col-md-6 text-center" data-aos="fade-left">
                     <img src="{{ asset('assets/img/study.png') }}" class="img-fluid hero-img" alt="Belajar Online">
@@ -120,11 +120,14 @@
                         <div class="card-body text-center">
                             <h5 class="card-title fw-bold">{{ $course[0] }}</h5>
                             <p class="card-text text-muted">Pelajari {{ strtolower($course[0]) }} dengan tutor berpengalaman.</p>
-                            <a href="#" class="btn btn-orange mt-2">Lihat Detail</a>
+                            <a href="/katalog" class="btn btn-orange mt-2">Lihat Detail</a>
                         </div>
                     </div>
                 </div>
                 @endforeach
+            </div>
+            <div class="text-center mt-5">
+                <a href="/katalog" class="btn btn-outline-orange btn-lg px-4">Lihat Semua Kursus</a>
             </div>
         </div>
     </section>
@@ -152,50 +155,50 @@
 
     {{-- Footer --}}
     <footer class="footer-modern">
-    <div class="container">
-        <div class="row gy-4">
-        <div class="col-md-3">
-            <h4>EDURA</h4>
-            <p>Platform belajar online interaktif dengan berbagai kursus menarik dan mentor berpengalaman.
+        <div class="container">
+            <div class="row gy-4">
+                <div class="col-md-3">
+                    <h4>EDURA</h4>
+                    <p>Platform belajar online interaktif dengan berbagai kursus menarik dan mentor berpengalaman.
                         Belajar jadi mudah, fleksibel, dan menyenangkan!</p>
-            <div class="d-flex gap-3 mt-3">
-            <a href="#"><i class="bi bi-facebook"></i></a>
-            <a href="#"><i class="bi bi-instagram"></i></a>
-            <a href="#"><i class="bi bi-twitter"></i></a>
-            <a href="#"><i class="bi bi-youtube"></i></a>
+                    <div class="d-flex gap-3 mt-3">
+                        <a href="#"><i class="bi bi-facebook"></i></a>
+                        <a href="#"><i class="bi bi-instagram"></i></a>
+                        <a href="#"><i class="bi bi-twitter"></i></a>
+                        <a href="#"><i class="bi bi-youtube"></i></a>
+                    </div>
+                </div>
+
+                <div class="col-md-3">
+                    <h5>Eksplor</h5>
+                    <a href="/katalog" class="footer-link">Program Kursus</a><br>
+                    <a href="#testimoni" class="footer-link">Testimoni</a><br>
+                    <a href="#blog" class="footer-link">Blog Edukasi</a><br>
+                    <a href="#bantuan" class="footer-link">Pusat Bantuan</a>
+                </div>
+
+                <div class="col-md-3">
+                    <h5>Layanan</h5>
+                    <a href="#" class="footer-link">Jadi Tutor</a><br>
+                    <a href="#" class="footer-link">Bantuan Teknis</a><br>
+                    <a href="#" class="footer-link">Kebijakan Privasi</a><br>
+                    <a href="#" class="footer-link">Syarat & Ketentuan</a>
+                </div>
+
+                <div class="col-md-3">
+                    <h5>Kontak</h5>
+                    <p><i class="bi bi-geo-alt me-2"></i>Jl. Dr. Wahidin Sudirohusodo No.5-25, Yogyakarta</p>
+                    <p><i class="bi bi-telephone me-2"></i>+62 812 3456 7890</p>
+                    <p><i class="bi bi-envelope me-2"></i>info@edura.com</p>
+                </div>
+            </div>
+
+            <hr class="border-orange">
+
+            <div class="text-center copyright">
+                © 2025 EDURA. All rights reserved.
             </div>
         </div>
-
-        <div class="col-md-3">
-            <h5>Eksplor</h5>
-            <a href="#kursus" class="footer-link">Program Kursus</a><br>
-            <a href="#testimoni" class="footer-link">Testimoni</a><br>
-            <a href="#blog" class="footer-link">Blog Edukasi</a><br>
-            <a href="#bantuan" class="footer-link">Pusat Bantuan</a>
-        </div>
-
-        <div class="col-md-3">
-            <h5>Layanan</h5>
-            <a href="#" class="footer-link">Jadi Tutor</a><br>
-            <a href="#" class="footer-link">Bantuan Teknis</a><br>
-            <a href="#" class="footer-link">Kebijakan Privasi</a><br>
-            <a href="#" class="footer-link">Syarat & Ketentuan</a>
-        </div>
-
-        <div class="col-md-3">
-            <h5>Kontak</h5>
-            <p><i class="bi bi-geo-alt me-2"></i>Jl. Dr. Wahidin Sudirohusodo No.5-25, Yogyakarta</p>
-            <p><i class="bi bi-telephone me-2"></i>+62 812 3456 7890</p>
-            <p><i class="bi bi-envelope me-2"></i>info@edura.com</p>
-        </div>
-        </div>
-
-        <hr class="border-orange">
-
-        <div class="text-center copyright">
-        © 2025 EDURA. All rights reserved.
-        </div>
-    </div>
     </footer>
 
     {{-- Script --}}
