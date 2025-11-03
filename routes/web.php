@@ -17,3 +17,11 @@ Route::get('/register', function () {
 use App\Http\Controllers\KatalogController;
 
 Route::get('/katalog', [KatalogController::class, 'index'])->name('katalog');
+
+Route::get('/tentang', function () {
+    return view('tentang');
+})->name('tentang');
+
+Route::get('/kontak', function () {
+    return view('kontak');
+});
