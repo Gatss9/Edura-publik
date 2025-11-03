@@ -32,12 +32,20 @@ class KatalogController extends Controller
             ['Bahasa Jepang', 'japanese.png', 'Pelajari bahasa dan budaya Jepang untuk karier dan studi.'],
         ]);
 
-        // Pagination 8 kursus per halaman
+        // 🔍 Filter berdasarkan pencarian
+        $search = $request->input('search');
+        if ($search) {
+            $allCourses = $allCourses->filter(function ($course) use ($search) {
+                return stripos($course[0], $search) !== false || stripos($course[2], $search) !== false;
+            })->values();
+        }
+
+        // Pagination: 8 kursus per halaman
         $perPage = 8;
         $currentPage = $request->input('page', 1);
         $pagedData = $allCourses->slice(($currentPage - 1) * $perPage, $perPage)->values();
 
-        $kursus = new LengthAwarePaginator(
+        $kursus = new \Illuminate\Pagination\LengthAwarePaginator(
             $pagedData,
             $allCourses->count(),
             $perPage,

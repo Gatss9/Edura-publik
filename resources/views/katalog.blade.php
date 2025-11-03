@@ -50,12 +50,12 @@
             </p>
 
             <div class="d-flex justify-content-center">
-                <div class="input-group w-50 shadow-sm">
-                    <input type="text" class="form-control p-3" placeholder="Cari kursus...">
-                    <button class="btn btn-orange px-4">
+                <form action="{{ route('katalog') }}" method="GET" class="input-group w-50 shadow-sm">
+                    <input type="text" name="search" class="form-control p-3" placeholder="Cari kursus..." value="{{ request('search') }}">
+                    <button class="btn btn-orange px-4" type="submit">
                         <i class="bi bi-search"></i>
                     </button>
-                </div>
+                </form>
             </div>
         </div>
     </section>
@@ -77,6 +77,11 @@
                     </div>
                 </div>
                 @endforeach
+                @if ($kursus->isEmpty())
+                    <div class="text-center py-5">
+                        <h5 class="text-muted">Kursus tidak ditemukan untuk kata kunci "{{ request('search') }}"</h5>
+                    </div>
+                @endif
             </div>
 
             {{-- Pagination --}}
