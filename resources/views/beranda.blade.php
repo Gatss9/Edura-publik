@@ -17,7 +17,11 @@
     {{-- Navbar --}}
     <nav class="navbar navbar-expand-lg fixed-top bg-white shadow-sm py-3">
         <div class="container">
-            <a class="navbar-brand fw-bold text-orange fs-4" href="#">EDURA</a>
+            <a class="navbar-brand d-flex align-items-center fw-bold text-orange fs-4" href="#">
+                <img src="{{ asset('assets/img/icon.png') }}" alt="Logo EDURA" class="me-2" style="height: 40px; width: 40px; object-fit: contain;">
+                EDURA
+            </a>
+
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
                 <span class="navbar-toggler-icon"></span>
             </button>
@@ -189,7 +193,7 @@
         <hr class="border-orange">
 
         <div class="text-center copyright">
-        © 2025 EDURA. All rights reserved..
+        © 2025 EDURA. All rights reserved.
         </div>
     </div>
     </footer>

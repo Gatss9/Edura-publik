@@ -224,3 +224,15 @@ input.form-control:focus {
     border-color: #FAB12F;
     box-shadow: 0 0 5px rgba(250, 177, 47, 0.4);
 }
+
+.navbar-brand img {
+    height: 40px;
+    width: 40px;
+}
+
+@media (max-width: 576px) {
+    .navbar-brand img {
+        height: 32px;
+        width: 32px;
+    }
+}
