@@ -91,9 +91,6 @@ body {
 }
 
 /* Footer */
-/* =========================================
-   FOOTER (MODERN ORANGE STYLE)
-========================================= */
 .footer-modern {
     background-color: var(--orange);
     color: #fff;
@@ -196,4 +193,34 @@ body {
     align-items: center;
     justify-content: center;
     color: white;
+}
+
+/* ===== AUTH PAGE (Login & Register) ===== */
+.bg-light-orange {
+    background-color: #FEF3E2 !important;
+}
+
+.btn-orange {
+    background-color: #FA812F;
+    color: #fff;
+    border: none;
+    transition: 0.3s ease;
+}
+
+.btn-orange:hover {
+    background-color: #DD6E1E;
+    color: #fff;
+}
+
+.text-orange {
+    color: #FA812F !important;
+}
+
+.card {
+    border-radius: 20px;
+}
+
+input.form-control:focus {
+    border-color: #FAB12F;
+    box-shadow: 0 0 5px rgba(250, 177, 47, 0.4);
 }
