@@ -29,3 +29,23 @@ Route::get('/tentang', function () {
 Route::get('/kontak', function () {
     return view('kontak');
 });
+
+use App\Http\Controllers\AuthController;
+
+// Form GET (view kamu sendiri)
+Route::view('/login', 'login')->name('login');
+Route::view('/register', 'register')->name('register.form');
+
+// Aksi POST (diproses controller di atas)
+Route::post('/login',    [AuthController::class, 'login'])->name('login.do');
+Route::post('/register', [AuthController::class, 'register'])->name('register');
+Route::post('/logout',   [AuthController::class, 'logout'])->name('logout');
+
+// Contoh halaman setelah login
+Route::middleware('auth')->group(function () {
+    Route::get('/home', function () {
+        return view('home');
+    })->name('home');
+
+    Route::get('/me', [AuthController::class, 'me'])->name('me');
+});
