@@ -2,44 +2,35 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\User; // pastikan modelmu di App\Models\User (default L8)
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use App\Models\User;
 use Illuminate\Support\Facades\Hash;
 
 class AuthController extends Controller
 {
-    /**
-     * REGISTER (Form Blade, session-based)
-     */
     public function register(Request $request)
     {
-        $data = $request->validate([
+        $request->validate([
             'name'     => 'required|string|max:255',
             'email'    => 'required|email|unique:users,email',
             'password' => 'required|string|min:6|confirmed',
-            'role'     => 'nullable|string|in:murid,guru,admin', // opsional
         ]);
 
-        // Laravel 8: WAJIB hash manual (belum ada cast 'hashed')
         $user = User::create([
-            'name'     => $data['name'],
-            'email'    => $data['email'],
-            'password' => Hash::make($data['password']),
-            'role'     => $data['role'] ?? 'murid', // default murid
+            'name'     => $request->name,
+            'email'    => $request->email,
+            'password' => Hash::make($request->password),
+            'role'     => 'murid'
         ]);
 
-        // langsung login & redirect
+        // Langsung login user setelah register berhasil
         Auth::login($user);
-        $request->session()->regenerate();
 
-        return redirect()->intended(route('login'))
-            ->with('success', 'Akun berhasil dibuat! Kamu akan diarahkan ke halaman login dalam 3 detik...');
+        // Arahkan ke dashboard murid sesuai permintaan
+        return redirect()->route('dashboard.murid')->with('success', 'Registrasi berhasil! Selamat datang di EDURA.');
     }
 
-    /**
-     * LOGIN (Form Blade, session-based)
-     */
     public function login(Request $request)
     {
         $credentials = $request->validate([
@@ -47,42 +38,38 @@ class AuthController extends Controller
             'password' => 'required|string',
         ]);
 
-        // remember me optional: name="remember"
-        $remember = $request->boolean('remember');
+        $remember = $request->has('remember');
 
-        if (! Auth::attempt($credentials, $remember)) {
+        if (!Auth::attempt($credentials, $remember)) {
+            // Jika login gagal
             return back()
                 ->withErrors(['email' => 'Email atau password salah'])
-                ->withInput($request->only('email'));
+                ->withInput();
         }
 
+        // Jika login berhasil
         $request->session()->regenerate();
+        $user = Auth::user();
 
-        return redirect()->intended(route('home'))
-            ->with('status', 'Berhasil login');
+        // Logika pengalihan (redirect) sesuai role
+        if ($user->role === 'admin') {
+            return redirect()->route('dashboard.admin');
+        } 
+        
+        if ($user->role === 'tutor') {
+            return redirect()->route('dashboard.tutor');
+        }
+
+        // Default: Arahkan Murid ke dashboard murid
+        return redirect()->route('dashboard.murid');
     }
 
-    /**
-     * LOGOUT (harus via POST)
-     */
     public function logout(Request $request)
     {
         Auth::logout();
-
         $request->session()->invalidate();
         $request->session()->regenerateToken();
 
-        return redirect()->route('login')
-            ->with('status', 'Berhasil logout');
-    }
-
-    /**
-     * (Opsional) Profil user di halaman web
-     */
-    public function me(Request $request)
-    {
-        abort_unless(Auth::check(), 401);
-        // siapkan view resources/views/me.blade.php sesuai kebutuhanmu
-        return view('me', ['user' => $request->user()]);
+        return redirect('/');
     }
 }

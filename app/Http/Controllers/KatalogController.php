@@ -7,9 +7,10 @@ use Illuminate\Pagination\LengthAwarePaginator;
 
 class KatalogController extends Controller
 {
-    public function index(Request $request)
+    //1. function private untuk data kursus
+    private function courseData()
     {
-        $allCourses = collect([
+        return collect([
             ['Dasar Pemrograman', 'code.png', 'Pelajari logika dan algoritma dasar untuk menjadi programmer.'],
             ['Desain Grafis', 'desain-grafis.png', 'Kuasai Adobe Photoshop, Illustrator, dan teknik desain profesional.'],
             ['Bahasa Inggris', 'english.png', 'Tingkatkan kemampuan bahasa Inggris untuk komunikasi global.'],
@@ -31,28 +32,47 @@ class KatalogController extends Controller
             ['Data Analysis', 'data.png', 'Kuasai dasar analisis data dengan Excel dan Python.'],
             ['Bahasa Jepang', 'japanese.png', 'Pelajari bahasa dan budaya Jepang untuk karier dan studi.'],
         ]);
+    }
 
-        // 🔍 Filter berdasarkan pencarian
+    //2. Halaman publik
+    public function index(Request $request)
+    {
+        return $this->renderCoursePage($request, 'katalog');
+    }
+
+    //3. Halaman murid
+    public function murid(Request $request)
+    {
+        return $this->renderCoursePage($request, 'murid.daftar_kursus');
+    }
+
+    //4. function umum untuk pagination + search
+    private function renderCoursePage(Request $request, $view)
+    {
+        $allCourses = $this->courseData();
+
+        // filter search
         $search = $request->input('search');
         if ($search) {
             $allCourses = $allCourses->filter(function ($course) use ($search) {
-                return stripos($course[0], $search) !== false || stripos($course[2], $search) !== false;
+                return stripos($course[0], $search) !== false ||
+                       stripos($course[2], $search) !== false;
             })->values();
         }
 
-        // Pagination: 8 kursus per halaman
+        // pagination
         $perPage = 8;
-        $currentPage = $request->input('page', 1);
-        $pagedData = $allCourses->slice(($currentPage - 1) * $perPage, $perPage)->values();
+        $current = $request->input('page', 1);
+        $sliced = $allCourses->slice(($current - 1) * $perPage, $perPage)->values();
 
         $kursus = new \Illuminate\Pagination\LengthAwarePaginator(
-            $pagedData,
+            $sliced,
             $allCourses->count(),
             $perPage,
-            $currentPage,
+            $current,
             ['path' => $request->url(), 'query' => $request->query()]
         );
 
-        return view('katalog', compact('kursus'));
+        return view($view, compact('kursus'));
     }
 }
