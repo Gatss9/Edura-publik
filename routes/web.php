@@ -70,6 +70,8 @@ Route::middleware('auth')->group(function () {
         Route::get('/materi', [TutorController::class, 'materi'])->name('tutor.materi');
         Route::get('/komentar', [TutorController::class, 'komentar'])->name('tutor.komentar');
         Route::post('/materi/store', [MateriController::class, 'store'])->name('materi.store');
+        Route::get('/materi/{id}/edit', [MateriController::class, 'edit'])->name('tutor.materi.edit');
+        Route::put('/materi/{id}', [MateriController::class, 'update'])->name('tutor.materi.update');
     });
 
     // Dashboard Admin

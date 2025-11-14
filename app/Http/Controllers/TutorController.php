@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use App\Models\Materi; // WAJIB: Import Model Materi
 
 class TutorController extends Controller
 {
@@ -12,16 +13,16 @@ class TutorController extends Controller
     // ============================
     public function index()
     {
-        // Statistik utama
-        $totalMateri      = 12;
+        // Statistik utama (Gunakan data dummy atau ganti dengan query database)
+        $totalMateri      =  Materi::count();
         $totalSiswa       = 55;
         $totalKomentar    = 12;
-        $materiPending    = 2;
+        $materiPending    = Materi::where('user_id', Auth::id())->where('status', 'Pending')->count();;
 
         // Statistik tambahan (rekomendasi)
-        $ratingTutor      = 4.8; // Skor rata-rata dari siswa
-        $followers        = 150; // jumlah siswa mengikuti tutor
-        $materiDisetujui  = 10;  // materi yang sudah disetujui admin
+        $ratingTutor      = 4.8;
+        $followers        = 150;
+        $materiDisetujui  = Materi::where('user_id', Auth::id())->where('status', 'Published')->count();;
 
         // Notifikasi tutor
         $notifikasi = collect([
@@ -61,7 +62,7 @@ class TutorController extends Controller
 
         // Grafik aktivitas 7 hari
         $chartLabels = ['Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab', 'Min'];
-        $chartData   = [2, 1, 3, 0, 4, 1, 2]; // jumlah materi/aktivitas
+        $chartData   = [2, 1, 3, 0, 4, 1, 2];
 
         return view('tutor.dashboard_tutor', compact(
             'totalMateri',
@@ -88,30 +89,48 @@ class TutorController extends Controller
     }
 
     // ============================
-    // ✅ Halaman Daftar Materi
+    // ✅ Halaman Daftar Materi (DIPERBAIKI)
     // ============================
-    public function materi()
+    public function materi(Request $request)
     {
-        $materiList = collect([
-            (object)[
-                'id'             => 1,
-                'nama_materi'    => 'Pengenalan HTML',
-                'kategori'       => 'Pemrograman',
-                'status'         => 'Published',
-                'tanggal_upload' => '2025-11-01'
-            ],
-            (object)[
-                'id'             => 2,
-                'nama_materi'    => 'Dasar CSS3',
-                'kategori'       => 'Desain Grafis',
-                'status'         => 'Pending',
-                'tanggal_upload' => '2025-11-09'
-            ]
-        ]);
+        // 1. Ambil ID tutor yang sedang login
+        $tutorId = Auth::id();
 
-        return view('tutor.daftar_materi', compact('materiList'));
+        // 2. Tentukan Query Dasar (materi hanya milik tutor ini)
+        $materiBaseQuery = Materi::where('user_id', $tutorId);
+        // Diasumsikan kolom user_id di tabel 'materis' menyimpan ID tutor.
+
+        // ============================================
+        // 3. HITUNG STATISTIK (Menggunakan Database Count)
+        // ============================================
+        // Menghitung total materi
+        $total = $materiBaseQuery->count();
+
+        // Menghitung status lainnya (memerlukan query terpisah)
+        $published = Materi::where('user_id', $tutorId)->where('status', 'Published')->count();
+        $pending   = Materi::where('user_id', $tutorId)->where('status', 'Pending')->count();
+        $rejected  = Materi::where('user_id', $tutorId)->where('status', 'Rejected')->count();
+
+
+        // ============================================
+        // 4. AMBIL DATA UNTUK TABEL DENGAN PAGINATION
+        // ============================================
+        // Ambil data untuk tabel dengan pagination dan urutan terbaru di atas
+        $materiList = $materiBaseQuery->orderBy('created_at', 'desc')->paginate(10);
+        // Catatan: $materiBaseQuery di atas sudah mencakup filtering user_id.
+
+
+        // ============================================
+        // 5. KIRIMKAN SEMUA VARIABEL KE VIEW
+        // ============================================
+        return view('tutor.daftar_materi', compact(
+            'materiList', 
+            'total',
+            'published',
+            'pending',
+            'rejected'
+        ));
     }
-
     // ============================
     // ✅ Halaman Komentar Siswa
     // ============================

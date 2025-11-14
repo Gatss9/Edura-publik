@@ -8,7 +8,25 @@ use Illuminate\Database\Eloquent\Model;
 class Materi extends Model
 {
     use HasFactory;
+
+    protected $table = 'materis'; // sesuai nama tabel di DB
+
     protected $fillable = [
-        'judul', 'kategori', 'deskripsi', 'file', 'status', 'user_id'
+        'user_id',
+        'judul',
+        'kategori',
+        'deskripsi',
+        'file',
+        'status',
     ];
+
+    protected $casts = [
+        'created_at' => 'datetime',
+        'updated_at' => 'datetime',
+    ];
+
+    public function tutor()
+    {
+        return $this->belongsTo(User::class, 'tutor_id');
+    }
 }

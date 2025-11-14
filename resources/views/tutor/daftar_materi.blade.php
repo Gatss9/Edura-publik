@@ -13,34 +13,28 @@
     <div class="col-md-3">
         <div class="card shadow-sm border-0 p-3">
             <h6 class="text-muted mb-1">Total Materi</h6>
-            <h3 class="fw-bold text-orange">{{ $materiList->count() }}</h3>
+            <h3 class="fw-bold text-orange">{{ $total }}</h3>
         </div>
     </div>
 
     <div class="col-md-3">
         <div class="card shadow-sm border-0 p-3">
             <h6 class="text-muted mb-1">Published</h6>
-            <h3 class="fw-bold text-success">
-                {{ $materiList->where('status', 'Published')->count() }}
-            </h3>
+            <h3 class="fw-bold text-success">{{ $published }}</h3>
         </div>
     </div>
 
     <div class="col-md-3">
         <div class="card shadow-sm border-0 p-3">
             <h6 class="text-muted mb-1">Pending Review</h6>
-            <h3 class="fw-bold text-warning">
-                {{ $materiList->where('status', 'Pending')->count() }}
-            </h3>
+            <h3 class="fw-bold text-warning">{{ $pending }}</h3>
         </div>
     </div>
 
     <div class="col-md-3">
         <div class="card shadow-sm border-0 p-3">
             <h6 class="text-muted mb-1">Rejected</h6>
-            <h3 class="fw-bold text-danger">
-                {{ $materiList->where('status', 'Rejected')->count() }}
-            </h3>
+            <h3 class="fw-bold text-danger">{{ $rejected }}</h3>
         </div>
     </div>
 </div>
@@ -60,10 +54,8 @@
                  FILTER
         ============================ --}}
         <div class="row g-3 mb-4">
-
             <div class="col-md-4">
-                <input type="text" id="searchInput" class="form-control p-3"
-                       placeholder="Cari nama materi…">
+                <input type="text" id="searchInput" class="form-control p-3" placeholder="Cari nama materi…">
             </div>
 
             <div class="col-md-3">
@@ -86,12 +78,10 @@
             </div>
 
             <div class="col-md-2 text-end">
-                <a href="{{ route('tutor.upload') }}"
-                   class="btn btn-orange w-100">
+                <a href="{{ route('tutor.upload') }}" class="btn btn-orange w-100">
                     <i class="bi bi-plus-circle me-2"></i> Upload Baru
                 </a>
             </div>
-
         </div>
 
         {{-- ===========================
@@ -112,18 +102,22 @@
                 <tbody>
                     @forelse ($materiList as $materi)
                     <tr>
-                        <td>{{ $loop->iteration }}</td>
+                        {{-- nomor urut lintas halaman --}}
+                        <td>{{ $materiList->firstItem() + $loop->index }}</td>
 
-                        <td class="fw-semibold">{{ $materi->nama_materi }}</td>
+                        {{-- judul (kolom di DB) --}}
+                        <td class="fw-semibold">{{ $materi->judul }}</td>
 
                         <td>{{ $materi->kategori }}</td>
 
-                        <td>{{ $materi->tanggal_upload }}</td>
+                        {{-- gunakan created_at (bukan tanggal_upload) --}}
+                        <td>{{ optional($materi->created_at)->format('Y-m-d') }}</td>
 
                         <td>
-                            @if ($materi->status == 'Published')
+                            @php $stat = strtolower($materi->status ?? 'pending'); @endphp
+                            @if ($stat === 'published')
                                 <span class="badge bg-success px-3 py-2">Published</span>
-                            @elseif ($materi->status == 'Rejected')
+                            @elseif ($stat === 'rejected')
                                 <span class="badge bg-danger px-3 py-2">Rejected</span>
                             @else
                                 <span class="badge bg-warning text-dark px-3 py-2">Pending</span>
@@ -132,18 +126,18 @@
 
                         <td>
                             <button class="btn btn-sm btn-info text-white me-2"
-                                data-bs-toggle="modal"
-                                data-bs-target="#detailModal{{ $materi->id }}">
+                                    data-bs-toggle="modal"
+                                    data-bs-target="#detailModal{{ $materi->id }}">
                                 <i class="bi bi-eye"></i>
                             </button>
 
-                            <button class="btn btn-sm btn-warning me-2">
+                            <a href="{{ route('tutor.materi.edit', $materi->id) }}" class="btn btn-sm btn-warning me-2">
                                 <i class="bi bi-pencil"></i>
-                            </button>
+                            </a>
 
                             <button class="btn btn-sm btn-danger"
-                                data-bs-toggle="modal"
-                                data-bs-target="#deleteModal{{ $materi->id }}">
+                                    data-bs-toggle="modal"
+                                    data-bs-target="#deleteModal{{ $materi->id }}">
                                 <i class="bi bi-trash"></i>
                             </button>
                         </td>
@@ -161,26 +155,22 @@
                                 </div>
 
                                 <div class="modal-body p-4">
-                                    <h5 class="fw-bold">{{ $materi->nama_materi }}</h5>
+                                    <h5 class="fw-bold">{{ $materi->judul }}</h5>
                                     <p class="text-muted">{{ $materi->kategori }}</p>
 
                                     <hr>
 
                                     <p><strong>Status:</strong> {{ $materi->status }}</p>
-                                    <p><strong>Tanggal Upload:</strong> {{ $materi->tanggal_upload }}</p>
+                                    <p><strong>Tanggal Upload:</strong> {{ optional($materi->created_at)->format('Y-m-d H:i') }}</p>
 
                                     <div class="mt-3">
                                         <strong>Deskripsi:</strong>
-                                        <p class="mt-2">
-                                            {{ $materi->deskripsi ?? 'Belum ada deskripsi.' }}
-                                        </p>
+                                        <p class="mt-2">{{ $materi->deskripsi ?? 'Belum ada deskripsi.' }}</p>
                                     </div>
                                 </div>
 
                                 <div class="modal-footer">
-                                    <button class="btn btn-secondary" data-bs-dismiss="modal">
-                                        Tutup
-                                    </button>
+                                    <button class="btn btn-secondary" data-bs-dismiss="modal">Tutup</button>
                                 </div>
                             </div>
                         </div>
@@ -198,7 +188,7 @@
                                 </div>
                                 <div class="modal-body">
                                     Anda yakin ingin menghapus materi:
-                                    <strong>{{ $materi->nama_materi }}</strong>?
+                                    <strong>{{ $materi->judul }}</strong>?
                                 </div>
                                 <div class="modal-footer">
                                     <button class="btn btn-secondary" data-bs-dismiss="modal">Batal</button>
@@ -223,6 +213,11 @@
             </table>
         </div>
 
+        {{-- pagination links --}}
+        <div class="mt-3">
+            {{ $materiList->links() }}
+        </div>
+
     </div>
 </div>
 
@@ -241,8 +236,8 @@
         const status = filterStatus.value.toLowerCase();
 
         rows.forEach(row => {
-            const nama = row.children[1].innerText.toLowerCase();
-            const kat = row.children[2].innerText.toLowerCase();
+            const nama = row.children[1].innerText.toLowerCase(); // kolom judul
+            const kat  = row.children[2].innerText.toLowerCase();
             const stat = row.children[4].innerText.toLowerCase();
 
             row.style.display =

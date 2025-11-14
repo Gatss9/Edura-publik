@@ -6,6 +6,8 @@ use App\Models\User;
 use App\Models\Materi;
 use App\Models\Komentar;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
+
 
 class AdminController extends Controller
 {
@@ -16,8 +18,8 @@ class AdminController extends Controller
         $totalUsers = 1500; 
         $totalTutor = 55;
         $totalSiswa = 1445;
-        $totalMateri = 120;
-        $materiReview = 8; // Materi Pending Review
+        $totalMateri = Materi::count();
+        $materiReview = Materi::where('status', 'Pending')->count();; // Materi Pending Review
         $totalKomentar = 350;
 
         // Data Chartjs dummy (Poin 8)
@@ -43,13 +45,16 @@ class AdminController extends Controller
     }
     
     // Review Materi (Poin 3 & 7)
-    public function reviewMateri()
-    {
-        // Data dummy untuk materi pending
-        $pendingMateri = collect([
-            (object)['id' => 101, 'judul' => 'Pengenalan Python Tingkat Lanjut', 'tutor' => 'Budi Santoso', 'tanggal_upload' => '2025-11-09', 'file_type' => 'video'],
-            (object)['id' => 102, 'judul' => 'Grammar Bahasa Inggris A2', 'tutor' => 'Maya Sari', 'tanggal_upload' => '2025-11-08', 'file_type' => 'pdf'],
-        ]);
-        return view('admin.review_materi', compact('pendingMateri'));
-    }
+   // Review Materi (Poin 3 & 7)
+public function reviewMateri()
+{
+    // Ambil semua materi dengan status "Pending" dari database
+    $pendingMateri = Materi::with('tutor')
+        ->where('status', 'Pending')
+        ->orderBy('created_at', 'desc')
+        ->get();
+
+    return view('admin.review_materi', compact('pendingMateri'));
+}
+
 }

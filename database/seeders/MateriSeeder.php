@@ -37,6 +37,16 @@ class MateriSeeder extends Seeder
                 'created_at' => now(),
                 'updated_at' => now(),
             ],
+
+            [
+                'judul' => 'Database & SQL',
+                'kategori' => 'Database',
+                'deskripsi' => 'Query dasar, relasi, normalisasi.',
+                'user_id' => 1,
+                'file' => 'database_sql.pdf',
+                'created_at' => now(),
+                'updated_at' => now(),
+            ],
         ]);
     }
 }
