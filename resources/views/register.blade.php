@@ -15,19 +15,16 @@
 <body class="bg-light-orange" style="font-family: 'Poppins', sans-serif;">
 
     <nav class="navbar navbar-expand-lg bg-white shadow-sm py-3">
-        {{-- PERBAIKAN: Menggunakan container-fluid agar header full-width, namun logo tetap di tengah (container-fluid padding 0) --}}
-        <div class="container-fluid d-flex justify-content-center">
-            <a class="navbar-brand d-flex align-items-center fw-bold text-orange fs-4" href="{{ url('/') }}">
-                <img src="{{ asset('assets/img/icon.png') }}" alt="Logo EDURA" class="me-2" style="height: 40px; width: 40px; object-fit: contain;">
-                EDURA
-            </a>
-        </div>
-    </nav>
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center fw-bold text-orange fs-4" href="/">
+                <img src="{{ asset('assets/img/icon.png') }}" alt="Logo EDURA" class="me-2" style="height: 40px; width: 40px; object-fit: contain;">
+                EDURA
+            </a>
+        </div>
+    </nav>
 
-    {{-- Perbaikan: Menambahkan class mt-4 pada section agar tidak menempel terlalu atas --}}
-    <div class="d-flex flex-column flex-grow-1"> 
-        {{-- Section: Menambahkan class mt-4 untuk jarak dari navbar dan menggunakan py-5 untuk padding atas/bawah --}}
-        <section class="d-flex align-items-center justify-content-center py-5 mt-4">
+    <div class="d-flex flex-column flex-grow-1">
+        <section class="d-flex align-items-center justify-content-center py-5">
             <div class="container">
                 <div class="row justify-content-center">
                     <div class="col-md-7 col-lg-5">

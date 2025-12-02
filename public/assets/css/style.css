@@ -29,6 +29,23 @@ body {
     color: var(--orange);
 }
 
+.active-orange {
+    color: #ff7300 !important;
+    font-weight: 600;
+}
+
+/* Sidebar Active State */
+.sidebar-active {
+    color: var(--orange) !important;
+    font-weight: 600;
+    background-color: #FEF3E2; /* cream background */
+    border-radius: 8px;
+    padding-left: 10px;
+}
+.sidebar-active i {
+    color: var(--orange) !important;
+}
+
 /* ===== Hero Section ===== */
 .hero {
     padding-top: 130px;

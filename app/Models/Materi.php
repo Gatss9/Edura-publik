@@ -9,7 +9,7 @@ class Materi extends Model
 {
     use HasFactory;
 
-    protected $table = 'materis'; // sesuai nama tabel di DB
+    protected $table = 'materis';
 
     protected $fillable = [
         'user_id',
@@ -18,15 +18,25 @@ class Materi extends Model
         'deskripsi',
         'file',
         'status',
+        'validator_id',
+        'alasan_tolak'
     ];
 
-    protected $casts = [
-        'created_at' => 'datetime',
-        'updated_at' => 'datetime',
-    ];
-
+    // Tutor yang mengupload materi
     public function tutor()
     {
-        return $this->belongsTo(User::class, 'tutor_id');
+        return $this->belongsTo(User::class, 'user_id');
+    }
+
+    // Validator yang menyetujui/menolak materi
+    public function validator()
+    {
+        return $this->belongsTo(User::class, 'validator_id');
+    }
+
+    // KOMENTAR dari siswa & tutor
+    public function komentar()
+    {
+        return $this->hasMany(Komentar::class, 'materi_id');
     }
 }

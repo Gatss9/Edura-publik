@@ -70,13 +70,16 @@
                                   placeholder="Tulis ringkasan materi..." rows="5">{{ old('deskripsi', $materi->deskripsi) }}</textarea>
 
                         {{-- Status --}}
-                        <label class="fw-semibold">Status</label>
-                        @php $status = old('status', $materi->status); @endphp
-                        <select name="status" class="form-control mb-3 p-3" required>
-                            <option value="Pending"   {{ $status === 'Pending' ? 'selected' : '' }}>Pending</option>
-                            <option value="Published" {{ $status === 'Published' ? 'selected' : '' }}>Published</option>
-                            <option value="Rejected"  {{ $status === 'Rejected' ? 'selected' : '' }}>Rejected</option>
-                        </select>
+                        {{-- Status (Hanya Validator yang bisa mengubah) --}}
+                        <label class="fw-semibold">Status Materi</label>
+                        <input type="text" class="form-control mb-3 p-3 bg-light"
+                            value="{{ $materi->status }}" disabled>
+
+                        {{-- Alasan Penolakan (jika ada) --}}
+                        @if ($materi->status === 'Ditolak' && $materi->alasan_tolak)
+                            <label class="fw-semibold text-danger">Alasan Penolakan</label>
+                            <textarea class="form-control mb-3 p-3 bg-light" disabled>{{ $materi->alasan_tolak }}</textarea>
+                        @endif
 
                         {{--
                         ============================

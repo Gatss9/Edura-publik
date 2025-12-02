@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use Illuminate\Pagination\LengthAwarePaginator;
+use Illuminate\Support\Str;
 
 class KatalogController extends Controller
 {
@@ -74,5 +75,25 @@ class KatalogController extends Controller
         );
 
         return view($view, compact('kursus'));
+    }
+
+    public function detail($slug)
+    {
+        $courses = $this->courseData();
+
+        // Cari kursus berdasarkan slug
+        $kursus = $courses->first(function ($item) use ($slug) {
+            return Str::slug($item[0]) === $slug;
+        });
+
+        if (!$kursus) {
+            abort(404);
+        }
+
+        return view('detail_kursus_public', [
+            'judul' => $kursus[0],
+            'gambar' => $kursus[1],
+            'deskripsi' => $kursus[2],
+        ]);
     }
 }

@@ -45,7 +45,7 @@
                         <h5 class="fw-bold">{{ $item[0] }}</h5>
                         <p class="text-muted small">{{ $item[2] }}</p>
 
-                        <a href="#" class="btn btn-orange mt-2 px-4">
+                        <a href="{{ route('katalog.detail', Str::slug($item[0])) }}" class="btn btn-orange mt-2 px-4">
                             Lihat Detail
                         </a>
                     </div>

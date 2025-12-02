@@ -31,37 +31,49 @@ class AuthController extends Controller
         return redirect()->route('dashboard.murid')->with('success', 'Registrasi berhasil! Selamat datang di EDURA.');
     }
 
-    public function login(Request $request)
+   public function login(Request $request)
     {
         $credentials = $request->validate([
             'email'    => 'required|email',
             'password' => 'required|string',
         ]);
 
+        // Simpan tujuan redirect jika ada parameter next
+        if ($request->has('next')) {
+            session(['next_course' => $request->next]);
+        }
+
         $remember = $request->has('remember');
 
         if (!Auth::attempt($credentials, $remember)) {
-            // Jika login gagal
             return back()
                 ->withErrors(['email' => 'Email atau password salah'])
                 ->withInput();
         }
 
-        // Jika login berhasil
         $request->session()->regenerate();
         $user = Auth::user();
 
-        // Logika pengalihan (redirect) sesuai role
-        if ($user->role === 'admin') {
-            return redirect()->route('dashboard.admin');
-        } 
-        
-        if ($user->role === 'tutor') {
-            return redirect()->route('dashboard.tutor');
+        // Jika user role murid dan ada redirect to course —> kirim ke halaman belajar
+        if ($user->role === 'murid' && session()->has('next_course')) {
+            $slug = session('next_course');
+            session()->forget('next_course');
+
+            return redirect()->route('kursus.belajar', $slug);
         }
 
-        // Default: Arahkan Murid ke dashboard murid
-        return redirect()->route('dashboard.murid');
+        // Redirect sesuai role
+        switch ($user->role) {
+            case 'admin':
+                return redirect()->route('dashboard.admin');
+            case 'tutor':
+                return redirect()->route('dashboard.tutor');
+            case 'validator':
+                return redirect()->route('validator.dashboard');
+            case 'murid':
+            default:
+                return redirect()->route('dashboard.murid');
+        }
     }
 
     public function logout(Request $request)

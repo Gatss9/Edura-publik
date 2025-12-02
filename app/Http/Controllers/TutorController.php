@@ -4,84 +4,82 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
-use App\Models\Materi; // WAJIB: Import Model Materi
+use App\Models\Materi;
+use App\Models\Komentar;
 
 class TutorController extends Controller
 {
     // ============================
-    // ✅ Dashboard Tutor (FULL)
+    // DASHBOARD
     // ============================
     public function index()
-    {
-        // Statistik utama (Gunakan data dummy atau ganti dengan query database)
-        $totalMateri      =  Materi::count();
-        $totalSiswa       = 55;
-        $totalKomentar    = 12;
-        $materiPending    = Materi::where('user_id', Auth::id())->where('status', 'Pending')->count();;
+{
+    $tutorId = Auth::id();
 
-        // Statistik tambahan (rekomendasi)
-        $ratingTutor      = 4.8;
-        $followers        = 150;
-        $materiDisetujui  = Materi::where('user_id', Auth::id())->where('status', 'Published')->count();;
+    // Statistik
+    $totalMateri      = Materi::where('user_id', $tutorId)->count();
+    $totalSiswa       = 55;
+    $totalKomentar    = Komentar::whereHas('materi', function($q) use ($tutorId) {
+                            $q->where('user_id', $tutorId);
+                        })->count();
+    $materiPending    = Materi::where('user_id', $tutorId)->where('status', 'Pending')->count();
 
-        // Notifikasi tutor
-        $notifikasi = collect([
-            (object) ['pesan' => '2 materi Anda sedang direview admin.'],
-            (object) ['pesan' => 'Ada komentar baru pada materi "Dasar PHP Laravel".'],
-            (object) ['pesan' => 'Jangan lupa upload materi minggu ini.'],
-        ]);
+    // Materi disetujui
+    $materiDisetujui  = Materi::where('user_id', $tutorId)->where('status', 'Published')->count();
 
-        // Materi terpopuler
-        $popularMateri = collect([
-            (object)['judul' => 'Dasar PHP Laravel', 'views' => 120],
-            (object)['judul' => 'Bootstrap UI/UX',     'views' => 98],
-            (object)['judul' => 'Git & GitHub Dasar',  'views' => 76],
-        ]);
+    // Ambil komentar TERBARU dari database
+    $komentarTerbaru = Komentar::whereHas('materi', function($q) use ($tutorId) {
+                            $q->where('user_id', $tutorId);
+                        })
+                        ->with(['user', 'materi'])
+                        ->orderBy('created_at', 'desc')
+                        ->take(5)
+                        ->get()
+                        ->map(function($k) {
+                            return (object)[
+                                'nama_siswa' => $k->user->name,
+                                'materi'     => $k->materi->judul,
+                                'komentar'   => $k->komentar,
+                                'waktu'      => $k->created_at->diffForHumans(),
+                            ];
+                        });
 
-        // Komentar terbaru siswa
-        $komentarTerbaru = collect([
-            (object)[
-                'nama_siswa' => 'Budi',
-                'materi'     => 'Dasar PHP Laravel',
-                'komentar'   => 'Penjelasan bagus!',
-                'waktu'      => '2 jam lalu'
-            ],
-            (object)[
-                'nama_siswa' => 'Ani',
-                'materi'     => 'Bootstrap UI/UX',
-                'komentar'   => 'Video sangat jelas!',
-                'waktu'      => '6 jam lalu'
-            ],
-            (object)[
-                'nama_siswa' => 'Rizky',
-                'materi'     => 'Git & GitHub Dasar',
-                'komentar'   => 'Keren bang, sangat membantu!',
-                'waktu'      => '1 hari lalu'
-            ]
-        ]);
+    // Fake data lainnya
+    $ratingTutor = 4.8;
+    $followers   = 150;
 
-        // Grafik aktivitas 7 hari
-        $chartLabels = ['Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab', 'Min'];
-        $chartData   = [2, 1, 3, 0, 4, 1, 2];
+    $popularMateri = collect([
+        (object)['judul' => 'Dasar PHP Laravel', 'views' => 120],
+        (object)['judul' => 'Bootstrap UI/UX',  'views' => 98],
+        (object)['judul' => 'Git & GitHub Dasar', 'views' => 76],
+    ]);
 
-        return view('tutor.dashboard_tutor', compact(
-            'totalMateri',
-            'totalSiswa',
-            'totalKomentar',
-            'materiPending',
-            'ratingTutor',
-            'followers',
-            'materiDisetujui',
-            'notifikasi',
-            'popularMateri',
-            'komentarTerbaru',
-            'chartLabels',
-            'chartData'
-        ));
-    }
+    $notifikasi = collect([
+        (object) ['pesan' => '2 materi Anda sedang direview admin.'],
+        (object) ['pesan' => 'Ada komentar baru pada materi Anda.'],
+    ]);
+
+    $chartLabels = ['Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab', 'Min'];
+    $chartData   = [2,1,3,0,4,1,2];
+
+    return view('tutor.dashboard_tutor', compact(
+        'totalMateri',
+        'totalSiswa',
+        'totalKomentar',
+        'materiPending',
+        'materiDisetujui',
+        'komentarTerbaru',
+        'popularMateri',
+        'ratingTutor',
+        'followers',
+        'notifikasi',
+        'chartLabels',
+        'chartData'
+    ));
+}
 
     // ============================
-    // ✅ Halaman Upload Materi
+    // UPLOAD MATERI
     // ============================
     public function upload()
     {
@@ -89,68 +87,87 @@ class TutorController extends Controller
     }
 
     // ============================
-    // ✅ Halaman Daftar Materi (DIPERBAIKI)
+    // DAFTAR MATERI
     // ============================
     public function materi(Request $request)
     {
-        // 1. Ambil ID tutor yang sedang login
         $tutorId = Auth::id();
-
-        // 2. Tentukan Query Dasar (materi hanya milik tutor ini)
         $materiBaseQuery = Materi::where('user_id', $tutorId);
-        // Diasumsikan kolom user_id di tabel 'materis' menyimpan ID tutor.
 
-        // ============================================
-        // 3. HITUNG STATISTIK (Menggunakan Database Count)
-        // ============================================
-        // Menghitung total materi
-        $total = $materiBaseQuery->count();
+        $total     = $materiBaseQuery->count();
+        $published = $materiBaseQuery->where('status', 'Published')->count();
+        $pending   = $materiBaseQuery->where('status', 'Pending')->count();
+        $rejected  = $materiBaseQuery->where('status', 'Rejected')->count();
 
-        // Menghitung status lainnya (memerlukan query terpisah)
-        $published = Materi::where('user_id', $tutorId)->where('status', 'Published')->count();
-        $pending   = Materi::where('user_id', $tutorId)->where('status', 'Pending')->count();
-        $rejected  = Materi::where('user_id', $tutorId)->where('status', 'Rejected')->count();
-
-
-        // ============================================
-        // 4. AMBIL DATA UNTUK TABEL DENGAN PAGINATION
-        // ============================================
-        // Ambil data untuk tabel dengan pagination dan urutan terbaru di atas
         $materiList = $materiBaseQuery->orderBy('created_at', 'desc')->paginate(10);
-        // Catatan: $materiBaseQuery di atas sudah mencakup filtering user_id.
 
-
-        // ============================================
-        // 5. KIRIMKAN SEMUA VARIABEL KE VIEW
-        // ============================================
         return view('tutor.daftar_materi', compact(
-            'materiList', 
+            'materiList',
             'total',
             'published',
             'pending',
             'rejected'
         ));
     }
+
     // ============================
-    // ✅ Halaman Komentar Siswa
+    // KOMENTAR SISWA (DARI DATABASE)
     // ============================
     public function komentar()
     {
-        $komentar = collect([
-            (object)[
-                'nama_siswa' => 'Rina',
-                'materi'     => 'Pengenalan HTML',
-                'komentar'   => 'Ada materi lanjutan?',
-                'created_at' => now()->subDay(1)
-            ],
-            (object)[
-                'nama_siswa' => 'Joko',
-                'materi'     => 'Dasar CSS3',
-                'komentar'   => 'Sangat membantu!',
-                'created_at' => now()->subHours(5)
-            ],
-        ]);
+        // Ambil semua komentar untuk materi milik tutor ini
+        $komentar = Komentar::whereHas('materi', function ($q) {
+                $q->where('user_id', Auth::id());
+            })
+            ->whereNull('parent_id')      // hanya komentar utama
+            ->with('user', 'materi', 'replies.user')
+            ->orderBy('created_at', 'desc')
+            ->get();
 
         return view('tutor.komentar', compact('komentar'));
+    }
+
+    // ============================
+    // HALAMAN BALAS KOMENTAR
+    // ============================
+    public function balas($id)
+    {
+        $komentar = Komentar::with('user', 'replies.user', 'materi')->findOrFail($id);
+
+        // Tutor hanya bisa membalas komentar pada materinya sendiri
+        if ($komentar->materi->user_id != Auth::id()) {
+            abort(403, 'Anda tidak boleh membalas komentar ini.');
+        }
+
+        return view('tutor.balas', [
+            'komentar' => $komentar,
+            'materi'   => $komentar->materi
+        ]);
+    }
+
+    // ============================
+    // KIRIM BALASAN
+    // ============================
+    public function kirimBalasan(Request $request, $id)
+    {
+        $request->validate([
+            'komentar' => 'required|min:3'
+        ]);
+
+        $parent = Komentar::with('materi')->findOrFail($id);
+
+        // Pastikan tutor membalas komentar di materinya sendiri
+        if ($parent->materi->user_id != Auth::id()) {
+            abort(403, 'Tidak bisa membalas komentar ini.');
+        }
+
+        Komentar::create([
+            'materi_id' => $parent->materi_id,
+            'user_id'   => Auth::id(),   // tutor
+            'parent_id' => $id,
+            'komentar'  => $request->komentar,
+        ]);
+
+        return back()->with('success', 'Balasan berhasil dikirim.');
     }
 }

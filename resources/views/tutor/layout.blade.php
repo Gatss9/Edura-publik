@@ -44,22 +44,29 @@
 
                 <ul class="nav flex-column">
                     <li class="nav-item mb-2">
-                        <a href="{{ route('dashboard.tutor') }}" class="nav-link">
+                        <a href="{{ route('dashboard.tutor') }}" 
+                        class="nav-link {{ request()->routeIs('dashboard.tutor') ? 'sidebar-active' : '' }}">
                             <i class="bi bi-speedometer2"></i> Dashboard
                         </a>
                     </li>
+
                     <li class="nav-item mb-2">
-                        <a href="{{ route('tutor.upload') }}" class="nav-link">
+                        <a href="{{ route('tutor.upload') }}" 
+                        class="nav-link {{ request()->routeIs('tutor.upload') ? 'sidebar-active' : '' }}">
                             <i class="bi bi-upload"></i> Upload Materi
                         </a>
                     </li>
+
                     <li class="nav-item mb-2">
-                        <a href="{{ route('tutor.materi') }}" class="nav-link">
+                        <a href="{{ route('tutor.materi') }}" 
+                        class="nav-link {{ request()->routeIs('tutor.materi') ? 'sidebar-active' : '' }}">
                             <i class="bi bi-journal-text"></i> Daftar Materi
                         </a>
                     </li>
+
                     <li class="nav-item mb-2">
-                        <a href="{{ route('tutor.komentar') }}" class="nav-link">
+                        <a href="{{ route('tutor.komentar') }}" 
+                        class="nav-link {{ request()->routeIs('tutor.komentar') ? 'sidebar-active' : '' }}">
                             <i class="bi bi-chat-left-text"></i> Komentar Siswa
                         </a>
                     </li>

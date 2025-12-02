@@ -17,7 +17,7 @@
 
 <body>
 
-    {{-- NAVBAR GLOBAL --}}
+    {{-- NAVBAR --}}
     <nav class="navbar navbar-expand-lg fixed-top bg-white shadow-sm py-3">
         <div class="container">
             <a class="navbar-brand d-flex align-items-center fw-bold text-orange fs-4" href="{{ route('beranda') }}">
@@ -31,10 +31,25 @@
 
             <div class="collapse navbar-collapse" id="navbarNav">
                 <ul class="navbar-nav ms-auto align-items-lg-center">
-                    <li class="nav-item"><a class="nav-link mx-2" href="{{ route('beranda') }}">Beranda</a></li>
-                    <li class="nav-item"><a class="nav-link mx-2" href="{{ route('katalog') }}">Kursus</a></li>
-                    <li class="nav-item"><a class="nav-link mx-2" href="{{ route('tentang') }}">Tentang</a></li>
-                    <li class="nav-item"><a class="nav-link mx-2" href="{{ route('kontak') }}">Kontak</a></li>
+                    <li class="nav-item">
+                        <a class="nav-link mx-2 {{ request()->routeIs('beranda') ? 'active-orange' : '' }}" 
+                        href="{{ route('beranda') }}">Beranda</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link mx-2 {{ request()->routeIs('katalog') ? 'active-orange' : '' }}" 
+                        href="{{ route('katalog') }}">Kursus</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link mx-2 {{ request()->routeIs('tentang') ? 'active-orange' : '' }}" 
+                        href="{{ route('tentang') }}">Tentang</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link mx-2 {{ request()->routeIs('kontak') ? 'active-orange' : '' }}" 
+                        href="{{ route('kontak') }}">Kontak</a>
+                    </li>
                 </ul>
 
                 {{-- AUTH BUTTONS --}}

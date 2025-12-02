@@ -33,25 +33,26 @@ class MateriController extends Controller
     public function store(Request $request)
     {
         $request->validate([
-            'judul'       => 'required|string|max:255',
-            'kategori'    => 'required|string|max:255',
+            'judul'       => 'required|max:255',
+            'kategori'    => 'required',
             'deskripsi'   => 'nullable|string',
-            'file_materi' => 'required|mimes:pdf,mp4,mkv|max:102400',
+            'file_materi' => 'required|mimes:pdf,mp4,mkv,pptx,docx|max:102400'
         ]);
 
         $fileName = time().'_'.$request->file_materi->getClientOriginalName();
         $request->file_materi->move(public_path('materi'), $fileName);
 
         Materi::create([
+            'user_id'   => auth()->id(),
             'judul'     => $request->judul,
             'kategori'  => $request->kategori,
             'deskripsi' => $request->deskripsi,
             'file'      => $fileName,
-            'status'    => 'Pending',   // samakan kapitalisasi
-            'user_id'   => auth()->id(),
+            'status'    => 'Pending'
         ]);
 
-        return redirect()->back()->with('success', 'Materi berhasil diupload!');
+        return redirect()->route('tutor.materi')
+                        ->with('status', 'Materi berhasil diupload dan menunggu validasi!');
     }
 
     public function edit($id)
@@ -76,7 +77,7 @@ class MateriController extends Controller
             'judul'     => $request->judul,
             'kategori'  => $request->kategori,
             'deskripsi' => $request->deskripsi,
-            'status'    => $request->status,
+            'status' => ucfirst($request->status),
         ];
 
         if ($request->hasFile('file_materi')) {
