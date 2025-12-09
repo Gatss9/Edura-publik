@@ -42,23 +42,21 @@
                         {{-- Judul --}}
                         <label class="fw-semibold">Judul Materi</label>
                         <input type="text" name="judul" class="form-control mb-3 p-3"
-                               placeholder="Contoh: Belajar Dasar PHP"
                                value="{{ old('judul', $materi->judul) }}" required>
 
                         {{-- Kategori --}}
                         <label class="fw-semibold">Kategori</label>
+                        @php
+                            $kategori = old('kategori', $materi->kategori);
+                            $opsi = ['Matematika','Bahasa Inggris','Pemrograman','Desain Grafis','UI/UX'];
+                        @endphp
                         <select name="kategori" class="form-control mb-3 p-3" required>
-                            @php
-                                $kategori = old('kategori', $materi->kategori);
-                                $opsi = ['Matematika','Bahasa Inggris','Pemrograman','Desain Grafis','UI/UX'];
-                            @endphp
                             <option value="" disabled>-- Pilih Kategori --</option>
                             @foreach ($opsi as $o)
                                 <option value="{{ $o }}" {{ $kategori === $o ? 'selected' : '' }}>
                                     {{ $o }}
                                 </option>
                             @endforeach
-                            {{-- jika kategori lama tidak ada di list, tetap tampilkan --}}
                             @if($kategori && !in_array($kategori, $opsi))
                                 <option value="{{ $kategori }}" selected>{{ $kategori }}</option>
                             @endif
@@ -67,67 +65,53 @@
                         {{-- Deskripsi --}}
                         <label class="fw-semibold">Deskripsi</label>
                         <textarea name="deskripsi" class="form-control mb-3 p-3"
-                                  placeholder="Tulis ringkasan materi..." rows="5">{{ old('deskripsi', $materi->deskripsi) }}</textarea>
+                                  rows="5">{{ old('deskripsi', $materi->deskripsi) }}</textarea>
 
-                        {{-- Status --}}
-                        {{-- Status (Hanya Validator yang bisa mengubah) --}}
-                        <label class="fw-semibold">Status Materi</label>
-                        <input type="text" class="form-control mb-3 p-3 bg-light"
-                            value="{{ $materi->status }}" disabled>
+                        {{-- ============================
+                             GAMBAR THUMBNAIL
+                        =============================--}}
+                        <label class="fw-semibold">Gambar Thumbnail</label>
+                        <input type="file" name="gambar" class="form-control mb-3"
+                               accept="image/*">
 
-                        {{-- Alasan Penolakan (jika ada) --}}
-                        @if ($materi->status === 'Ditolak' && $materi->alasan_tolak)
-                            <label class="fw-semibold text-danger">Alasan Penolakan</label>
-                            <textarea class="form-control mb-3 p-3 bg-light" disabled>{{ $materi->alasan_tolak }}</textarea>
+                        {{-- Tampilkan gambar lama jika ada --}}
+                        @if ($materi->gambar)
+                            <p class="fw-semibold mt-2 mb-1">Gambar Saat Ini:</p>
+                            <img src="{{ asset('materi/gambar/'.$materi->gambar) }}"
+                                 class="img-fluid rounded mb-3"
+                                 style="max-height: 200px; object-fit: cover;">
                         @endif
 
-                        {{--
-                        ============================
-                        OPSIONAL: hanya aktifkan jika kolom ini ada di DB
-                        ============================
-                        <label class="fw-semibold">Level Materi</label>
-                        @php $level = old('level', $materi->level ?? null); @endphp
-                        <select name="level" class="form-control mb-3 p-3">
-                            <option value="">-- Pilih Level --</option>
-                            <option value="Pemula"   {{ $level==='Pemula' ? 'selected' : '' }}>Pemula</option>
-                            <option value="Menengah" {{ $level==='Menengah' ? 'selected' : '' }}>Menengah</option>
-                            <option value="Mahir"    {{ $level==='Mahir' ? 'selected' : '' }}>Mahir</option>
-                        </select>
+                        {{-- Preview gambar baru --}}
+                        <img id="previewGambar" src="#"
+                             class="img-fluid mt-2 mb-3 d-none rounded"
+                             style="max-height: 200px; object-fit: cover;">
 
-                        <label class="fw-semibold">Durasi Belajar (Menit)</label>
-                        <input type="number" name="durasi" class="form-control mb-3 p-3"
-                               value="{{ old('durasi', $materi->durasi ?? null) }}" placeholder="Contoh: 45">
 
-                        <label class="fw-semibold">Jenis Materi</label>
-                        @php $jenis = old('jenis', $materi->jenis ?? null); @endphp
-                        <select name="jenis" class="form-control mb-3 p-3">
-                            <option value="">-- Pilih Jenis --</option>
-                            <option {{ $jenis==='Video' ? 'selected' : '' }}>Video</option>
-                            <option {{ $jenis==='PDF' ? 'selected' : '' }}>PDF</option>
-                            <option {{ $jenis==='Modul' ? 'selected' : '' }}>Modul</option>
-                            <option {{ $jenis==='Slide Presentasi' ? 'selected' : '' }}>Slide Presentasi</option>
-                        </select>
-                        --}}
+                        {{-- ============================
+                               STATUS & FILE
+                        =============================--}}
+                        <label class="fw-semibold">Status Materi</label>
+                        <input type="text" class="form-control mb-3 p-3 bg-light"
+                               value="{{ $materi->status }}" disabled>
 
                         {{-- File Saat Ini --}}
                         @if ($materi->file)
-                            <div class="mb-3">
-                                <label class="fw-semibold d-block">File Saat Ini</label>
-                                <a target="_blank" href="{{ asset('materi/'.$materi->file) }}"
-                                   class="btn btn-outline-secondary btn-sm">
-                                    <i class="bi bi-file-earmark-text me-2"></i>{{ $materi->file }}
-                                </a>
-                            </div>
+                            <label class="fw-semibold d-block">File Saat Ini</label>
+                            <a target="_blank" href="{{ asset('materi/'.$materi->file) }}"
+                               class="btn btn-outline-secondary btn-sm mb-3">
+                                <i class="bi bi-file-earmark-text me-2"></i>{{ $materi->file }}
+                            </a>
                         @endif
 
-                        {{-- Ganti File (opsional) --}}
+                        {{-- Upload File Baru --}}
                         <label class="fw-semibold">Ganti File (Opsional)</label>
                         <input type="file" name="file_materi" class="form-control mb-3 p-2"
                                accept=".pdf,.mp4,.mkv,.pptx,.docx,.zip">
 
-                        {{-- Preview File Baru (opsional) --}}
+                        {{-- Preview File Baru --}}
                         <div id="previewContainer" class="d-none mt-3">
-                            <label class="fw-semibold">Preview</label>
+                            <label class="fw-semibold">Preview File Baru</label>
                             <div class="border rounded p-3 bg-light" id="previewBox"></div>
                         </div>
 
@@ -159,7 +143,7 @@
                     <li>Gunakan judul yang jelas dan mudah dipahami siswa.</li>
                     <li>Pastikan kategori sesuai agar materi mudah ditemukan.</li>
                     <li>Perbarui deskripsi jika ada perubahan konten.</li>
-                    <li>Jika mengunggah file baru, pastikan ukuran & format sesuai.</li>
+                    <li>Upload gambar baru jika ingin mengganti thumbnail.</li>
                 </ul>
 
                 <hr>
@@ -167,7 +151,7 @@
                 <div class="text-center">
                     <img src="{{ asset('assets/img/upload.png') }}" class="img-fluid mb-3" style="max-width: 200px;">
                     <p class="small text-muted">
-                        Perubahan akan diterapkan setelah Anda menekan tombol <b>Simpan Perubahan</b>.
+                        Perubahan akan diterapkan setelah Anda menekan <b>Simpan Perubahan</b>.
                     </p>
                 </div>
             </div>
@@ -176,18 +160,33 @@
     </div>
 </div>
 
-{{-- Script Preview File Baru --}}
+{{-- ============================
+        SCRIPT PREVIEW
+============================ --}}
 <script>
-    (function() {
-        const input = document.querySelector('input[name="file_materi"]');
-        if (!input) return;
+    document.addEventListener("DOMContentLoaded", function() {
 
-        input.addEventListener('change', function(e) {
+        // Preview Gambar Baru
+        const gambarInput = document.querySelector('input[name="gambar"]');
+        const previewGambar = document.getElementById("previewGambar");
+
+        gambarInput.addEventListener('change', function(e) {
             const file = e.target.files?.[0];
-            const previewBox = document.getElementById("previewBox");
-            const previewContainer = document.getElementById("previewContainer");
-
             if (!file) return;
+
+            previewGambar.src = URL.createObjectURL(file);
+            previewGambar.classList.remove('d-none');
+        });
+
+        // Preview File Baru
+        const fileInput = document.querySelector('input[name="file_materi"]');
+        const previewBox = document.getElementById("previewBox");
+        const previewContainer = document.getElementById("previewContainer");
+
+        fileInput.addEventListener('change', function(e) {
+            const file = e.target.files?.[0];
+            if (!file) return;
+
             previewContainer.classList.remove('d-none');
 
             if (file.type.includes("video")) {
@@ -196,12 +195,10 @@
                         <source src="${URL.createObjectURL(file)}">
                     </video>`;
             } else {
-                previewBox.innerHTML = `
-                    <p class="text-muted mb-0">
-                        <i class="bi bi-file-earmark-text me-2"></i> ${file.name}
-                    </p>`;
+                previewBox.innerHTML = `<p class="text-muted">${file.name}</p>`;
             }
         });
-    })();
+
+    });
 </script>
 @endsection

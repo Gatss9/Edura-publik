@@ -75,14 +75,23 @@
                             <option>Slide Presentasi</option>
                         </select>
 
+                        {{-- Upload Gambar Thumbnail --}}
+                        <label class="fw-semibold">Gambar Thumbnail</label>
+                        <input type="file" name="gambar" class="form-control mb-3 p-2"
+                               accept="image/*">
+
+                        {{-- Preview Gambar --}}
+                        <img id="previewGambar" src="#" class="img-fluid mt-2 d-none rounded"
+                             style="max-height: 200px; object-fit: cover;">
+
                         {{-- Upload File --}}
-                        <label class="fw-semibold">Upload File</label>
+                        <label class="fw-semibold mt-3">Upload File</label>
                         <input type="file" name="file_materi" class="form-control mb-3 p-2" required
                                accept=".pdf, .mp4, .pptx, .docx, .zip">
 
                         {{-- Preview (Opsional) --}}
                         <div id="previewContainer" class="d-none mt-3">
-                            <label class="fw-semibold">Preview</label>
+                            <label class="fw-semibold">Preview File</label>
                             <div class="border rounded p-3 bg-light" id="previewBox"></div>
                         </div>
 
@@ -137,25 +146,56 @@
 
 {{-- Script Preview --}}
 <script>
-    document.querySelector('input[name="file_materi"]').addEventListener('change', function(e) {
-        const file = e.target.files[0];
-        const previewBox = document.getElementById("previewBox");
-        const previewContainer = document.getElementById("previewContainer");
-        previewContainer.classList.remove('d-none');
+    document.addEventListener('DOMContentLoaded', function () {
 
-        if (!file) return;
+        // Preview FILE materi (video / file biasa)
+        const fileInput = document.querySelector('input[name="file_materi"]');
+        if (fileInput) {
+            fileInput.addEventListener('change', function(e) {
+                const file = e.target.files[0];
+                const previewBox = document.getElementById("previewBox");
+                const previewContainer = document.getElementById("previewContainer");
 
-        if (file.type.includes("video")) {
-            previewBox.innerHTML = `
-                <video width="100%" controls class="rounded">
-                    <source src="${URL.createObjectURL(file)}">
-                </video>`;
-        } else {
-            previewBox.innerHTML = `
-                <p class="text-muted">
-                    <i class="bi bi-file-earmark-text me-2"></i> ${file.name}
-                </p>`;
+                if (!file) {
+                    previewContainer.classList.add('d-none');
+                    previewBox.innerHTML = '';
+                    return;
+                }
+
+                previewContainer.classList.remove('d-none');
+
+                if (file.type.includes("video")) {
+                    previewBox.innerHTML = `
+                        <video width="100%" controls class="rounded">
+                            <source src="${URL.createObjectURL(file)}">
+                        </video>`;
+                } else {
+                    previewBox.innerHTML = `
+                        <p class="text-muted mb-0">
+                            <i class="bi bi-file-earmark-text me-2"></i> ${file.name}
+                        </p>`;
+                }
+            });
         }
+
+        // Preview GAMBAR thumbnail
+        const gambarInput = document.querySelector('input[name="gambar"]');
+        if (gambarInput) {
+            gambarInput.addEventListener('change', function(e) {
+                const file = e.target.files[0];
+                const previewImg = document.getElementById("previewGambar");
+
+                if (!file) {
+                    previewImg.classList.add('d-none');
+                    previewImg.src = '#';
+                    return;
+                }
+
+                previewImg.src = URL.createObjectURL(file);
+                previewImg.classList.remove('d-none');
+            });
+        }
+
     });
 </script>
 

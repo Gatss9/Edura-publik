@@ -6,6 +6,9 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use App\Models\Materi;
 use App\Models\Komentar;
+use App\Models\User;
+use Carbon\Carbon;
+
 
 class TutorController extends Controller
 {
@@ -18,7 +21,7 @@ class TutorController extends Controller
 
     // Statistik
     $totalMateri      = Materi::where('user_id', $tutorId)->count();
-    $totalSiswa       = 55;
+    $totalSiswa       = User::where('role', 'murid')->count();
     $totalKomentar    = Komentar::whereHas('materi', function($q) use ($tutorId) {
                             $q->where('user_id', $tutorId);
                         })->count();
@@ -59,8 +62,30 @@ class TutorController extends Controller
         (object) ['pesan' => 'Ada komentar baru pada materi Anda.'],
     ]);
 
-    $chartLabels = ['Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab', 'Min'];
-    $chartData   = [2,1,3,0,4,1,2];
+    // $chartLabels = ['Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab', 'Min'];
+    // $chartData   = [2,1,3,0,4,1,2];
+    // ======================================
+        // GRAFIK: JUMLAH MATERI PER HARI (MINGGU INI)
+        // ======================================
+        $startOfWeek = Carbon::now()->startOfWeek(Carbon::MONDAY); // Senin
+        $endOfWeek   = Carbon::now()->endOfWeek(Carbon::SUNDAY);   // Minggu
+
+        // Ambil total materi per tanggal untuk tutor ini, minggu ini
+        $materiPerHari = Materi::selectRaw('DATE(created_at) as tanggal, COUNT(*) as total')
+            ->where('user_id', $tutorId)
+            ->whereBetween('created_at', [$startOfWeek, $endOfWeek])
+            ->groupBy('tanggal')
+            ->pluck('total', 'tanggal'); // hasil: ['2025-03-10' => 3, '2025-03-11' => 1, ...]
+
+        // Label tetap Sen–Min
+        $chartLabels = ['Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab', 'Min'];
+        $chartData   = [];
+
+        // Isi data sesuai urutan hari
+        for ($i = 0; $i < 7; $i++) {
+            $tanggal = $startOfWeek->copy()->addDays($i)->toDateString();
+            $chartData[] = $materiPerHari[$tanggal] ?? 0;  // kalau tidak ada, isi 0
+        }
 
     return view('tutor.dashboard_tutor', compact(
         'totalMateri',
@@ -94,10 +119,14 @@ class TutorController extends Controller
         $tutorId = Auth::id();
         $materiBaseQuery = Materi::where('user_id', $tutorId);
 
-        $total     = $materiBaseQuery->count();
-        $published = $materiBaseQuery->where('status', 'Published')->count();
-        $pending   = $materiBaseQuery->where('status', 'Pending')->count();
-        $rejected  = $materiBaseQuery->where('status', 'Rejected')->count();
+        $total     = Materi::where('user_id', $tutorId)->count();
+        $published = Materi::where('user_id', $tutorId)->where('status', 'Published')->count();
+        $pending   = Materi::where('user_id', $tutorId)->where('status', 'Pending')->count();
+        $rejected  = Materi::where('user_id', $tutorId)->where('status', 'Rejected')->count();
+
+        $materiList = Materi::where('user_id', $tutorId)
+    ->orderBy('created_at', 'desc')
+    ->paginate(10);
 
         $materiList = $materiBaseQuery->orderBy('created_at', 'desc')->paginate(10);
 

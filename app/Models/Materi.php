@@ -17,6 +17,7 @@ class Materi extends Model
         'kategori',
         'deskripsi',
         'file',
+        'gambar',
         'status',
         'validator_id',
         'alasan_tolak'
