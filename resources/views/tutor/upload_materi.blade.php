@@ -11,7 +11,7 @@
     <div class="row g-4">
 
         <!-- ============================
-             FORM ULANG MATERI
+             FORM UPLOAD MATERI
         =============================-->
         <div class="col-lg-8">
             <div class="card shadow-sm border-0 rounded-4">
@@ -29,7 +29,7 @@
                         </div>
                     @endif
 
-                    <form method="POST" action="{{ route('materi.store') }}" enctype="multipart/form-data">
+                    <form id="formUploadMateri" method="POST" action="{{ route('materi.store') }}" enctype="multipart/form-data">
                         @csrf
 
                         {{-- Judul --}}
@@ -75,6 +75,14 @@
                             <option>Slide Presentasi</option>
                         </select>
 
+                        {{-- Link YouTube (opsional) --}}
+                        <label class="fw-semibold">Link YouTube (opsional)</label>
+                        <input type="url" name="youtube_url" class="form-control mb-2 p-3"
+                               placeholder="https://www.youtube.com/watch?v=xxxxxxxx">
+                        <small class="text-muted d-block mb-3">
+                            Isi link YouTube jika materi berupa video YouTube. Jika tidak, Anda dapat upload file di bawah.
+                        </small>
+
                         {{-- Upload Gambar Thumbnail --}}
                         <label class="fw-semibold">Gambar Thumbnail</label>
                         <input type="file" name="gambar" class="form-control mb-3 p-2"
@@ -85,9 +93,12 @@
                              style="max-height: 200px; object-fit: cover;">
 
                         {{-- Upload File --}}
-                        <label class="fw-semibold mt-3">Upload File</label>
-                        <input type="file" name="file_materi" class="form-control mb-3 p-2" required
+                        <label class="fw-semibold mt-3">Upload File (PDF / Video / dll)</label>
+                        <input type="file" name="file_materi" class="form-control mb-2 p-2"
                                accept=".pdf, .mp4, .pptx, .docx, .zip">
+                        <small class="text-muted d-block mb-3">
+                            Anda boleh mengupload file <strong>atau</strong> hanya mengisi link YouTube. Minimal salah satu harus diisi.
+                        </small>
 
                         {{-- Preview (Opsional) --}}
                         <div id="previewContainer" class="d-none mt-3">
@@ -195,6 +206,18 @@
                 previewImg.classList.remove('d-none');
             });
         }
+
+        // Validasi minimal: file atau link YouTube harus ada
+        const form = document.getElementById('formUploadMateri');
+        form.addEventListener('submit', function (e) {
+            const fileField = document.querySelector('input[name="file_materi"]');
+            const youtubeField = document.querySelector('input[name="youtube_url"]');
+
+            if (!fileField.value && !youtubeField.value) {
+                e.preventDefault();
+                alert('Silakan upload file materi atau isi link YouTube minimal salah satu.');
+            }
+        });
 
     });
 </script>

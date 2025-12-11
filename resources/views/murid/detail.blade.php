@@ -7,10 +7,39 @@
         {{-- Judul --}}
         <h1 class="fw-bold mb-3">{{ $materi->judul }}</h1>
 
+        {{-- VIDEO YOUTUBE (jika ada youtube_url) --}}
+        @if($materi->youtube_url)
+            @php
+                $url = $materi->youtube_url;
+                $videoId = null;
+
+                // Ambil ID video dari beberapa format link YouTube
+                if (preg_match('%(?:youtube\.com/(?:watch\?v=|embed/|v/)|youtu\.be/)([^\s&?/]+)%', $url, $match)) {
+                    $videoId = $match[1];
+                }
+            @endphp
+
+            @if($videoId)
+                <div class="ratio ratio-16x9 mb-4">
+                    <iframe
+                        src="https://www.youtube.com/embed/{{ $videoId }}"
+                        title="YouTube video player"
+                        frameborder="0"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                        allowfullscreen>
+                    </iframe>
+                </div>
+            @else
+                <p class="text-danger">
+                    Link YouTube tidak valid: {{ $materi->youtube_url }}
+                </p>
+            @endif
+        @endif
+
         {{-- Gambar --}}
         <img
             src="{{ $materi->gambar
-                    ? asset('materi/gambar/' . $materi->gambar)   {{-- public/materi/gambar/... --}}
+                    ? asset('materi/gambar/' . $materi->gambar)   {{-- public/materi/gambar/... (sesuaikan dengan path simpan gambar) --}}
                     : asset('assets/img/default-course.png') }}"
             class="img-fluid rounded mb-4"
             alt="{{ $materi->judul }}"

@@ -20,7 +20,9 @@ class Materi extends Model
         'gambar',
         'status',
         'validator_id',
-        'alasan_tolak'
+        'alasan_tolak',
+        'youtube_url' // ← TAMBAHKAN INI
+
     ];
 
     // Tutor yang mengupload materi

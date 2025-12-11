@@ -76,12 +76,15 @@ Route::middleware('auth')->group(function () {
         Route::get('/upload', [TutorController::class, 'upload'])->name('tutor.upload');
         Route::get('/materi', [TutorController::class, 'materi'])->name('tutor.materi');
         Route::get('/komentar', [TutorController::class, 'komentar'])->name('tutor.komentar');
-        Route::post('/materi/store', [MateriController::class, 'store'])->name('materi.store');
+    
+        // ⬇️ PENTING: pakai TutorController, bukan MateriController
+        Route::post('/materi/store', [TutorController::class, 'store'])->name('materi.store');
+    
         Route::get('/materi/{id}/edit', [MateriController::class, 'edit'])->name('tutor.materi.edit');
         Route::put('/materi/{id}', [MateriController::class, 'update'])->name('tutor.materi.update');
         Route::get('/komentar/{id}/balas', [TutorController::class, 'balas'])->name('tutor.balas');
         Route::post('/komentar/{id}/balas', [TutorController::class, 'kirimBalasan'])->name('tutor.kirimBalasan');
-    });
+    });    
 
     /*
     |---------------------- ADMIN ----------------------
