@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
 use App\Models\Materi;
+use App\Models\Komentar;
 
 class MateriController extends Controller
 {
@@ -123,5 +124,19 @@ class MateriController extends Controller
         $materi->update($data);
 
         return redirect()->route('tutor.materi')->with('status', 'Materi berhasil diperbarui!');
+    } 
+    
+    public function show($id)
+    {
+        $materi = Materi::findOrFail($id);
+        
+        // Ambil komentar flat (tanpa balasan)
+        $komentars = Komentar::with('user')
+        ->where('materi_id', $materi->id)
+        ->whereNull('parent_id')   // penting: no replies
+        ->latest()
+        ->paginate(10);
+        
+        return view('materi.show', compact('materi', 'komentars'));
     }
 }

@@ -25,10 +25,10 @@
 
             {{-- PREVIEW FILE --}}
             <div class="border rounded bg-light p-3 text-center">
-
+{{-- DIUBAH --}}
                 @php
                     $ext = strtolower(pathinfo($materi->file, PATHINFO_EXTENSION));
-                    $filePath = asset('materi/' . $materi->file);
+                    $filePath = asset('storage/' . $materi->file);
                 @endphp
 
                 {{-- PDF --}}

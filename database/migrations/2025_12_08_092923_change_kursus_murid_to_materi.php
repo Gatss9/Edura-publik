@@ -18,7 +18,7 @@ return new class extends Migration
                 $table->unsignedBigInteger('materi_id')->nullable()->after('user_id');
 
                 $table->foreign('materi_id')
-                      ->references('id')->on('materi')
+                      ->references('id')->on('materis')
                       ->onDelete('cascade');
             }
         });

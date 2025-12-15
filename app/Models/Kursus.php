@@ -22,6 +22,22 @@ class Kursus extends Model
 
     public function murid()
     {
-        return $this->hasMany(KursusMurid::class, 'id_kursus');
+        return $this->hasMany(KursusMurid::class, 'id_kursus', 'id_kursus');
     }
+
+    public function materi()
+    {
+        return $this->hasMany(Materi::class, 'id_kursus');
+    }
+
+    public function tutors()
+{
+    return $this->belongsToMany(
+        User::class,
+        'kursus_tutor',
+        'id_kursus',
+        'tutor_id'
+    )->withTimestamps();
+}
+
 }

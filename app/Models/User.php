@@ -8,6 +8,7 @@ use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 // kalau kamu tidak pakai Sanctum / API, baris ini boleh dihapus:
 use Laravel\Sanctum\HasApiTokens;
+use App\Models\Kursus;
 
 class User extends Authenticatable
 {
@@ -22,6 +23,13 @@ class User extends Authenticatable
         'password',
         'role',
     ];
+
+    public function kursusDiampu()
+{
+    return $this->belongsToMany(Kursus::class, 'kursus_tutor','tutor_id', 'id_kursus')
+    ->withTimestamps();
+}
+
 
     /**
      * Kolom yang disembunyikan ketika model di-serialize

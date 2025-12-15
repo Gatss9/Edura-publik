@@ -125,11 +125,11 @@
                         </td>
 
                         <td>
-                            <button class="btn btn-sm btn-info text-white me-2"
+                            {{-- <button class="btn btn-sm btn-info text-white me-2"
                                     data-bs-toggle="modal"
                                     data-bs-target="#detailModal{{ $materi->id }}">
                                 <i class="bi bi-eye"></i>
-                            </button>
+                            </button> --}}
 
                             <a href="{{ route('tutor.materi.edit', $materi->id) }}" class="btn btn-sm btn-warning me-2">
                                 <i class="bi bi-pencil"></i>

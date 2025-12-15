@@ -21,8 +21,8 @@ class Materi extends Model
         'status',
         'validator_id',
         'alasan_tolak',
-        'youtube_url' // ← TAMBAHKAN INI
-
+        'youtube_url', // ← TAMBAHKAN INI
+        'id_kursus'
     ];
 
     // Tutor yang mengupload materi
@@ -42,4 +42,12 @@ class Materi extends Model
     {
         return $this->hasMany(Komentar::class, 'materi_id');
     }
+
+    // Materi.php
+    public function kursus()
+    {
+        return $this->belongsTo(Kursus::class, 'id_kursus', 'id_kursus');
+    }
+
+
 }

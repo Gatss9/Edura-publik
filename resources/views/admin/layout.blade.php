@@ -99,6 +99,14 @@
                 </a>
             </li>
 
+            <li class="nav-item">
+                <a href="{{ route('admin.tutor.index') }}"
+                    class="nav-link {{ Request::routeIs('admin.tutor.*') ? 'active' : '' }}">
+                        <i class="bi bi-person-badge me-2"></i> Kelola Tutor
+                </a>
+            </li>
+
+
         </ul>
 
         <hr class="text-secondary my-4">

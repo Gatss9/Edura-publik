@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\User;
 use App\Models\Materi;
 use App\Models\Komentar;
+use App\Models\Kursus;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Validation\Rule;
@@ -166,4 +167,44 @@ class AdminController extends Controller
         $komentar = Komentar::with('user')->get();
         return view('admin.komentar', compact('komentar'));
     }
+
+
+
+    // ================== KELOLA TUTOR & KURSUS DIAMPU ==================
+    public function tutorIndex()
+    {
+        $tutors = User::where('role', 'tutor')->orderBy('name')->paginate(10);
+        return view('admin.tutor.index', compact('tutors'));
+    }
+
+
+    
+    public function tutorKursusForm(User $tutor)
+    {
+        abort_unless($tutor->role === 'tutor', 404);
+
+        $kursus = Kursus::orderBy('nama_kursus')->get();
+        $assigned = $tutor->kursusDiampu()->pluck('kursus.id_kursus')->toArray();
+
+        return view('admin.tutor.kursus', compact('tutor', 'kursus', 'assigned'));
+    }
+
+
+
+    public function tutorKursusSave(Request $request, User $tutor)
+    {
+        abort_unless($tutor->role === 'tutor', 404);
+
+        $request->validate([
+        'id_kursus'   => ['array'],
+        'id_kursus.*' => ['integer', 'exists:kursus,id_kursus'],
+    ]);
+
+    $tutor->kursusDiampu()->sync($request->id_kursus ?? []);
+
+    return redirect()->route('admin.tutor.index')->with('status', 'Kursus tutor berhasil diperbarui.');
+    }
+
+
+
 }

@@ -8,6 +8,7 @@ use App\Http\Controllers\MateriController;
 use App\Http\Controllers\AdminController;
 use App\Http\Controllers\ValidatorController;
 use App\Http\Controllers\MuridController;
+use App\Http\Controllers\KomentarController;
 
 /*
 |--------------------------------------------------------------------------
@@ -60,12 +61,27 @@ Route::middleware('auth')->group(function () {
             ->name('murid.kursus');
 
         // Ambil kursus (ambil materi)
-        Route::post('/kursus/{id_materi}/ambil', [MuridController::class, 'ambilKursus'])
+        Route::post('/kursus/{id_kursus}/ambil', [MuridController::class, 'ambilKursus'])
             ->name('murid.kursus.ambil');
 
         // Detail / halaman belajar kursus (materi)
-        Route::get('/kursus/{id_materi}', [MuridController::class, 'detailKursus'])
+        Route::get('/kursus/{id_kursus}', [MuridController::class, 'detailKursus'])
             ->name('murid.kursus.detail');
+
+        // halaman belajar materi (baru)
+        Route::get('/materi/{id_materi}', [MuridController::class, 'detailMateri'])
+            ->name('murid.materi.detail');    
+
+        //Bisa Komentarr materii cuyyyy + Replyyy
+        Route::post('/materi/{id_materi}/komentar', [KomentarController::class, 'store'])
+            ->name('murid.materi.komentar.store');
+
+        Route::post('/komentar/{id_komentar}/reply', [KomentarController::class, 'reply'])
+            ->name('murid.komentar.reply');
+
+        // Halaman komentar saya    
+        Route::get('/komentar-saya', [MuridController::class, 'komentarSaya'])
+            ->name('murid.komentar.saya');
     });
 
     /*
@@ -84,6 +100,11 @@ Route::middleware('auth')->group(function () {
         Route::put('/materi/{id}', [MateriController::class, 'update'])->name('tutor.materi.update');
         Route::get('/komentar/{id}/balas', [TutorController::class, 'balas'])->name('tutor.balas');
         Route::post('/komentar/{id}/balas', [TutorController::class, 'kirimBalasan'])->name('tutor.kirimBalasan');
+    
+        Route::get('/tutor', [AdminController::class, 'tutorIndex'])->name('admin.tutor.index');
+        Route::get('/tutor/{tutor}/kursus', [AdminController::class, 'tutorKursusForm'])->name('admin.tutor.kursus.form');
+        Route::post('/tutor/{tutor}/kursus', [AdminController::class, 'tutorKursusSave'])->name('admin.tutor.kursus.save');
+
     });    
 
     /*
@@ -102,6 +123,15 @@ Route::middleware('auth')->group(function () {
 
         Route::get('/review-materi', [AdminController::class, 'reviewMateri'])->name('admin.review');
         Route::get('/komentar', [AdminController::class, 'kelolaKomentar'])->name('admin.komentar');
+
+        //Route untuk milih kursus yang diampu tutor
+        Route::get('/tutor', [AdminController::class, 'tutorIndex'])->name('admin.tutor.index');
+        Route::get('/tutor/{tutor}/kursus', [AdminController::class, 'tutorKursusForm'])->name('admin.tutor.kursus.form');
+        Route::post('/tutor/{tutor}/kursus', [AdminController::class, 'tutorKursusSave'])->name('admin.tutor.kursus.save');
+
+
+
+
     });
 
     /*

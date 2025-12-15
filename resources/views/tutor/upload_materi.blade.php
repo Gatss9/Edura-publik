@@ -8,8 +8,21 @@
         <i class="bi bi-upload me-2"></i> Upload Materi Baru
     </h2>
 
+    <form id="formUploadMateri" method="POST" action="{{ route('materi.store') }}" enctype="multipart/form-data">
+        @csrf
     <div class="row g-4">
 
+        <label class="fw-semibold">Kursus</label>
+        <select name="id_kursus" class="form-control mb-3 p-3" required>
+            <option value="" disabled selected>-- Pilih Kursus --</option>
+            
+            @foreach($kursus as $k)
+            <option value="{{ $k->id_kursus }}"
+                {{ old('id_kursus') == $k->id_kursus ? 'selected' : '' }}>
+                {{ $k->nama_kursus }}
+            </option>
+            @endforeach
+        </select>
         <!-- ============================
              FORM UPLOAD MATERI
         =============================-->
@@ -29,8 +42,6 @@
                         </div>
                     @endif
 
-                    <form id="formUploadMateri" method="POST" action="{{ route('materi.store') }}" enctype="multipart/form-data">
-                        @csrf
 
                         {{-- Judul --}}
                         <label class="fw-semibold">Judul Materi</label>

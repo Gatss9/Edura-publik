@@ -147,8 +147,8 @@
                         <h5 class="fw-bold">Komentar Saya</h5>
                         <p class="small text-muted">Lihat seluruh aktivitas diskusi dan pertanyaanmu.</p>
 
-                        {{-- sesuaikan route ini dengan halaman komentar murid kalau sudah ada --}}
-                        <a href="{{ route('murid.kursus') }}" class="btn btn-info w-100 text-white">
+                        {{-- Lihat kmentar saya--}}
+                        <a href="{{ route('murid.komentar.saya') }}" class="btn btn-info w-100 text-white">
                             <i class="bi bi-chat-left-text"></i> Lihat Komentar
                         </a>
                     </div>

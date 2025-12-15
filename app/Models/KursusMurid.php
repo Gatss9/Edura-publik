@@ -8,11 +8,16 @@ class KursusMurid extends Model
 {
     protected $table = 'kursus_murid';
 
-        protected $fillable = ['user_id', 'materi_id', 'status', 'progress'];
+        protected $fillable = ['user_id','id_kursus' ,'materi_id', 'status', 'progress'];
 
     public function materi()
     {
         return $this->belongsTo(Materi::class, 'materi_id');
+    }
+
+    public function kursus()
+    {
+        return $this->belongsTo(Kursus::class, 'id_kursus', 'id_kursus');
     }
 
     // relasi ke tabel users
@@ -22,4 +27,5 @@ class KursusMurid extends Model
     }
 
     // relasi kursus mengarah ke tabel materi (materi = kursus)
+    
 }
