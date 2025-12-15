@@ -21,7 +21,7 @@ class KomentarController extends Controller
         // Murid harus terdaftar di materi ini
         $enrolled = DB::table('kursus_murid')
             ->where('user_id', auth()->id())
-            ->where('materi_id', $materi->id)
+            ->where('id_kursus', $materi->id_kursus)
             ->whereIn('status', ['Aktif', 'Selesai'])
             ->exists();
 
@@ -50,7 +50,7 @@ class KomentarController extends Controller
         // Murid harus terdaftar di materi parent komentar
         $enrolled = DB::table('kursus_murid')
             ->where('user_id', auth()->id())
-            ->where('materi_id', $parent->materi_id)
+            ->where('id_kursus', $parent->materi->id_kursus)
             ->whereIn('status', ['Aktif', 'Selesai'])
             ->exists();
 

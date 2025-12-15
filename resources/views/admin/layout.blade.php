@@ -106,6 +106,12 @@
                 </a>
             </li>
 
+            <li class="nav-item">
+                <a href="{{ route('admin.kursus.index') }}"
+                    class="nav-link {{ Request::routeIs('admin.kursus.*') ? 'active' : '' }}">
+                        <i class="bi bi-person-badge me-2"></i> Kelola Kursus
+                </a>
+            </li>
 
         </ul>
 

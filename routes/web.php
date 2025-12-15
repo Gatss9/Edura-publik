@@ -110,6 +110,9 @@ Route::middleware('auth')->group(function () {
     /*
     |---------------------- ADMIN ----------------------
     */
+    /*
+    |---------------------- ADMIN ----------------------
+    */
     Route::middleware('role:admin')->prefix('admin')->group(function () {
         Route::get('/dashboard', [AdminController::class, 'index'])->name('dashboard.admin');
 
@@ -124,11 +127,15 @@ Route::middleware('auth')->group(function () {
         Route::get('/review-materi', [AdminController::class, 'reviewMateri'])->name('admin.review');
         Route::get('/komentar', [AdminController::class, 'kelolaKomentar'])->name('admin.komentar');
 
-        //Route untuk milih kursus yang diampu tutor
+        // DIUBAH
         Route::get('/tutor', [AdminController::class, 'tutorIndex'])->name('admin.tutor.index');
         Route::get('/tutor/{tutor}/kursus', [AdminController::class, 'tutorKursusForm'])->name('admin.tutor.kursus.form');
         Route::post('/tutor/{tutor}/kursus', [AdminController::class, 'tutorKursusSave'])->name('admin.tutor.kursus.save');
 
+        // KURSUS
+        Route::get('/kursus', [AdminController::class, 'kursusIndex'])->name('admin.kursus.index');
+        Route::get('/kursus/tambah', [AdminController::class, 'kursusCreate'])->name('admin.kursus.create');
+        Route::post('/kursus', [AdminController::class, 'kursusStore'])->name('admin.kursus.store');
 
 
 

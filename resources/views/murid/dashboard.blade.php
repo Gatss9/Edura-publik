@@ -103,7 +103,7 @@
                                 <h5 class="fw-bold">{{ $kursus->nama_kursus ?? 'Tanpa Judul' }}</h5>
 
                                 <p class="small text-muted">
-                                    Tutor: {{ $kursus->tutor ?? '-' }}
+                                    Tutor: {{ $kursus->tutors->first()->name ?? '-' }}
                                 </p>
 
                                 <p class="small text-muted mb-2">
@@ -113,20 +113,10 @@
                                     </span>
                                 </p>
 
-                                {{-- Progress (kalau mau dipakai) --}}
-                                <div class="progress mb-2" style="height: 8px;">
-                                    <div class="progress-bar bg-orange"
-                                         role="progressbar"
-                                         style="width: {{ $progress }}%;"
-                                         aria-valuenow="{{ $progress }}"
-                                         aria-valuemin="0"
-                                         aria-valuemax="100">
-                                    </div>
-                                </div>
-                                <p class="small text-muted mb-3">Progress: {{ $progress }}%</p>
+
 
                                 {{-- TODO: ganti "#" ke route detail belajar kalau sudah ada --}}
-                                <a href="#"
+                                <a href="{{ route('murid.kursus.detail', $enroll->id_kursus) }}""
                                    class="btn btn-orange w-100">
                                     Lanjutkan Belajar
                                 </a>

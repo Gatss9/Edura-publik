@@ -89,83 +89,76 @@
 
             <div class="row g-4">
                 @forelse ($kursus as $item)
-  <div class="col-md-4 col-lg-3" data-aos="zoom-in" data-aos-delay="{{ $loop->index * 120 }}">
-    <div class="card course-card h-100 shadow-sm">
-
-      {{-- Thumbnail Course (sementara default, karena tabel kursus belum punya gambar) --}}
-      <img
-        src="{{ asset('storage/'. $item->materi->first()->gambar) }}"
-        class="card-img-top"
-        alt="{{ $item->nama_kursus }}"
-      >
-
-      <div class="card-body text-center">
-
-        {{-- Judul Course --}}
-        <h5 class="fw-bold">{{ $item->nama_kursus }}</h5>
-
-        {{-- Deskripsi Course --}}
-        <p class="text-muted small">
-          {{ $item->deskripsi ? Str::limit($item->deskripsi, 80) : 'Belum ada deskripsi.' }}
-        </p>
-
-        {{-- Kategori --}}
-        @if ($item->kategori)
-          <p class="text-muted small mb-2">
-            <span class="badge bg-warning text-dark">{{ $item->kategori }}</span>
-          </p>
-        @endif
-
-        {{-- Tingkatan (kalau mau ditampilkan) --}}
-        @if (!empty($item->tingkatan))
-          <p class="text-muted small mb-2">
-            <span class="badge bg-info text-dark">{{ $item->tingkatan }}</span>
-          </p>
-        @endif
-
-        @php
-          // cek apakah COURSE ini sudah diambil murid
-          $sudahAmbil = in_array($item->id_kursus, $kursusDiambil ?? []);
-        @endphp
-
-        @if ($sudahAmbil)
-          {{-- Sudah ambil: ke detail course --}}
-          <a href="{{ route('murid.kursus.detail', $item->id_kursus) }}"
-             class="btn btn-success mt-2 px-4">
-            Lanjut Belajar
-          </a>
-        @else
-          {{-- Belum ambil: ambil course --}}
-          <form action="{{ route('murid.kursus.ambil', $item->id_kursus) }}"
-                method="POST"
-                class="mt-2">
-            @csrf
-            <button type="submit" class="btn btn-orange px-4">
-              Mulai Belajar
-            </button>
-          </form>
-        @endif
-
-      </div>
-    </div>
-  </div>
-@empty
-  <div class="text-center py-5">
-    @if (request('search'))
-      <h5 class="text-muted">
-        Tidak ada kursus ditemukan untuk kata kunci
-        "<strong>{{ request('search') }}</strong>"
-      </h5>
-    @else
-      <h5 class="text-muted">
-        Belum ada kursus yang tersedia.
-      </h5>
-    @endif
-  </div>
-@endforelse
-
-            </div>
-
+                  <div class="col-md-4 col-lg-3" data-aos="zoom-in" data-aos-delay="{{ $loop->index * 120 }}">
+                    <div class="card course-card h-100 shadow-sm">
+              
+                      @php
+                        $materiPertama = $item->materi->first();
+                        $gambar = $materiPertama ? $materiPertama->gambar : null;
+                      @endphp
+              
+                      <img
+                        src="{{ $gambar ? asset('storage/'.$gambar) : asset('assets/img/default-course.jpg') }}"
+                        class="card-img-top"
+                        alt="{{ $item->nama_kursus }}"
+                      >
+              
+                      <div class="card-body text-center">
+                        <h5 class="fw-bold">{{ $item->nama_kursus }}</h5>
+              
+                        <p class="text-muted small">
+                          {{ $item->deskripsi ? Str::limit($item->deskripsi, 80) : 'Belum ada deskripsi.' }}
+                        </p>
+              
+                        @if ($item->kategori)
+                          <p class="text-muted small mb-2">
+                            <span class="badge bg-warning text-dark">{{ $item->kategori }}</span>
+                          </p>
+                        @endif
+              
+                        @if (!empty($item->tingkatan))
+                          <p class="text-muted small mb-2">
+                            <span class="badge bg-info text-dark">{{ $item->tingkatan }}</span>
+                          </p>
+                        @endif
+              
+                        @php
+                          $sudahAmbil = in_array($item->id_kursus, $kursusDiambil ?? []);
+                        @endphp
+              
+                        @if ($sudahAmbil)
+                          <a href="{{ route('murid.kursus.detail', $item->id_kursus) }}"
+                             class="btn btn-success mt-2 px-4">
+                            Lanjut Belajar
+                          </a>
+                        @else
+                          <form action="{{ route('murid.kursus.ambil', $item->id_kursus) }}"
+                                method="POST"
+                                class="mt-2">
+                            @csrf
+                            <button type="submit" class="btn btn-orange px-4">
+                              Mulai Belajar
+                            </button>
+                          </form>
+                        @endif
+                      </div>
+              
+                    </div>
+                  </div>
+                @empty
+                  <div class="text-center py-5">
+                    @if (request('search'))
+                      <h5 class="text-muted">
+                        Tidak ada kursus ditemukan untuk kata kunci
+                        "<strong>{{ request('search') }}</strong>"
+                      </h5>
+                    @else
+                      <h5 class="text-muted">Belum ada kursus yang tersedia.</h5>
+                    @endif
+                  </div>
+                @endforelse
+              </div>
+              
             {{-- Pagination --}}
             <div class="d-flex justify-content-center mt-5">
                 {{ $kursus->links() }}

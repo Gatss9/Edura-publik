@@ -9,6 +9,7 @@ use App\Models\Kursus;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Validation\Rule;
+use Carbon\Carbon;
 
 class AdminController extends Controller
 {
@@ -25,8 +26,22 @@ class AdminController extends Controller
         $totalMateriPublish = Materi::where('status', 'Published')->count();
 
         // Chart dummy
-        $chartLabels = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun'];
-        $chartData = [100, 200, 150, 300, 250, 400];
+        // Chart DB: jumlah materi Published per bulan (6 bulan terakhir)
+$chartLabels = [];
+$chartData   = [];
+
+for ($i = 5; $i >= 0; $i--) {
+    $bulan = Carbon::now()->subMonths($i);
+
+    // Label bulan (Jan, Feb, Mar ...)
+    $chartLabels[] = $bulan->format('M');
+
+    // Hitung materi Published di bulan tsb
+    $chartData[] = Materi::where('status', 'Published')
+        ->whereYear('created_at', $bulan->year)
+        ->whereMonth('created_at', $bulan->month)
+        ->count();
+}
 
         return view('admin.dashboard_admin', compact(
             'totalUsers',
@@ -204,6 +219,63 @@ class AdminController extends Controller
 
     return redirect()->route('admin.tutor.index')->with('status', 'Kursus tutor berhasil diperbarui.');
     }
+
+// ================== KELOLA KURSUS ==================
+
+public function kursusIndex()
+{
+    $kursus = Kursus::orderBy('id_kursus', 'desc')->paginate(10);
+    return view('admin.kursus.index', compact('kursus'));
+}
+
+public function kursusCreate()
+{
+    return view('admin.kursus.create');
+}
+
+public function kursusStore(Request $request)
+{
+    $kategoriList = [
+        'Dasar Pemrograman',
+        'Desain Grafis',
+        'UI/UX',
+        'Bahasa Inggris',
+        'Digital Marketing',
+        'Microsoft Office',
+        'Data Science',
+        'Machine Learning',
+        'Public Speaking',
+        'Video Editing',
+        'Keweirausahaan',
+        'Cyber Security',
+        'Cloud Computing',
+        'Graphic Illustration',
+        'Photography',
+        'Memasak Makanan Sehat',
+        'Fotografi Dasar',
+        'Bisnis Online',
+        'Data Analysis',
+        'Bahasa Jepang'
+    ];
+
+    $validated = $request->validate([
+        'nama_kursus' => ['required', 'string', 'max:255'],
+        'deskripsi'   => ['nullable', 'string'],
+        'kategori'    => ['required', Rule::in($kategoriList)],
+        'tingkatan'   => ['required', 'string', 'max:50'],
+    ]);
+
+    Kursus::create([
+        'nama_kursus' => $validated['nama_kursus'],
+        'deskripsi'   => $validated['deskripsi'] ?? null,
+        'kategori'    => $validated['kategori'],
+        'tingkatan'   => $validated['tingkatan'],
+        // ✅ tgl_dibuat biarkan default DB (useCurrent)
+        // 'tgl_dibuat' => now()->toDateString(),
+    ]);
+
+    return redirect()->route('admin.kursus.index')->with('success', 'Kursus berhasil ditambahkan.');
+}
 
 
 

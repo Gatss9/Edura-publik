@@ -30,7 +30,7 @@ class MuridController extends Controller
         $totalKomentar = Komentar::where('user_id', $user->id)->count();
 
         // Kursus (materi) yang diambil murid
-        $kursusSaya = KursusMurid::with('kursus')   // pastikan relasi kursus() ada di model KursusMurid
+        $kursusSaya = KursusMurid::with(['kursus', 'kursus.tutors'])   // pastikan relasi kursus() ada di model KursusMurid
                         ->where('user_id', $user->id)
                         ->wherenotNull('id_kursus')
                         ->latest()
@@ -123,8 +123,11 @@ class MuridController extends Controller
         
         ->findOrFail($id_kursus);
 
-    // (opsional) proteksi: murid harus sudah ambil kursus
-    $enrolled = KursusMurid::where('user_id', Auth::id())
+
+
+
+    //(opsional) proteksi: murid harus sudah ambil kursus
+   $enrolled = KursusMurid::where('user_id', Auth::id())
         ->where('id_kursus', $kursus->id_kursus)
         ->exists();
         
@@ -141,6 +144,7 @@ class MuridController extends Controller
     // proteksi: murid harus sudah ambil kursus dari materi ini
     $enrolled = KursusMurid::where('user_id', Auth::id())
         ->where('id_kursus', $materi->id_kursus)
+        ->whereIn('status', ['Aktif', 'Selesai'])
         ->exists();
 
     abort_unless($enrolled, 403);

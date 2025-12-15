@@ -53,8 +53,8 @@
     @forelse($komentar as $k)
 
     <div class="card shadow-sm border-0 mb-4 komentar-item"
-         data-nama="{{ strtolower($k->nama_siswa) }}"
-         data-materi="{{ strtolower($k->materi) }}"
+         data-nama="{{ strtolower($k->user->name ??'') }}"
+         data-materi="{{ strtolower($k->materi->judul ??'') }}"
          data-waktu="{{ $k->created_at->diffInDays(now()) }}"
     >
 
