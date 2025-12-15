@@ -53,7 +53,7 @@
     @forelse($komentar as $k)
 
     <div class="card shadow-sm border-0 mb-4 komentar-item"
-         data-nama="{{ strtolower($k->user->name ??'') }}"
+         data-nama="{{ strtolower($k->users->name ??'') }}"
          data-materi="{{ strtolower($k->materi->judul ??'') }}"
          data-waktu="{{ $k->created_at->diffInDays(now()) }}"
     >
@@ -81,7 +81,7 @@
             <div class="mt-3 d-flex gap-2">
 
                 {{-- Tombol Balas (UI saja) --}}
-                <button class="btn btn-sm btn-outline-primary px-3"
+                <button class="btn btn-sm border-1 btn-outline-warning px-3"
                         data-bs-toggle="modal" data-bs-target="#balasModal{{ $loop->index }}">
                     <i class="bi bi-reply"></i> Balas
                 </button>

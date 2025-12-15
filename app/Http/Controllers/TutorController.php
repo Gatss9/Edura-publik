@@ -223,7 +223,7 @@ class TutorController extends Controller
         })
             ->whereNull('parent_id')      // hanya komentar utama
             ->with('user', 'materi', 'replies.user')
-            ->orderBy('created_at', 'desc')
+            ->orderBy('created_at', 'asc')
             ->get();
 
         return view('tutor.komentar', compact('komentar'));
